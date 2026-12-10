@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaStore | Shopping Cart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ font-family:'DM Sans',sans-serif;
+ background:#faf9f6;
+ color:#252831;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+/* TOP BAR */
+
+.topbar{
+ background:#252831;
+ color:white;
+ text-align:center;
+ padding:9px;
+ font-size:11px;
+ letter-spacing:1.5px;
+}
+
+/* HEADER */
+
+header{
+ background:white;
+ min-height:78px;
+ padding:15px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #eee;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+
+.logo span{
+ color:#a47b55;
+}
+
+nav{
+ display:flex;
+ gap:28px;
+}
+
+nav a{
+ font-size:13px;
+ font-weight:600;
+ color:#484b52;
+}
+
+nav a:hover{
+ color:#a47b55;
+}
+
+.cart-link{
+ color:#a47b55;
+ font-weight:800;
+ font-size:13px;
+}
+
+/* PAGE TITLE */
+
+.page-banner{
+ background:#eee9e2;
+ padding:45px 20px;
+ text-align:center;
+}
+
+.page-banner .small-title{
+ color:#a47b55;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:3px;
+ margin-bottom:10px;
+}
+
+.page-banner h1{
+ font-family:'Playfair Display',serif;
+ font-size:42px;
+ font-weight:600;
+ margin-bottom:10px;
+}
+
+.page-banner p{
+ color:#777;
+ font-size:13px;
+}
+
+/* MAIN CART */
+
+.container{
+ max-width:1350px;
+ margin:auto;
+ padding:50px 7% 80px;
+}
+
+.cart-heading{
+ margin-bottom:25px;
+}
+
+.cart-heading h2{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ margin-bottom:7px;
+}
+
+.cart-heading p{
+ color:#888;
+ font-size:13px;
+}
+
+.cart-layout{
+ display:grid;
+ grid-template-columns:1.8fr 1fr;
+ gap:25px;
+ align-items:start;
+}
+
+/* CART PRODUCTS */
+
+.cart-box,
+.summary-box{
+ background:white;
+ border:1px solid #eeece8;
+ padding:25px;
+}
+
+.cart-header{
+ display:flex;
+ justify-content:space-between;
+ border-bottom:1px solid #eee;
+ padding-bottom:17px;
+ margin-bottom:10px;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+ color:#777;
+}
+
+.cart-item{
+ display:grid;
+ grid-template-columns:105px 1fr auto;
+ gap:18px;
+ align-items:center;
+ padding:20px 0;
+ border-bottom:1px solid #eee;
+}
+
+.cart-image{
+ width:105px;
+ height:105px;
+ background:#f1efeb;
+}
+
+.cart-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.product-category{
+ color:#a47b55;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ margin-bottom:7px;
+}
+
+.product-details h3{
+ font-size:15px;
+ margin-bottom:7px;
+}
+
+.product-details .price{
+ font-size:13px;
+ font-weight:700;
+}
+
+.quantity{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-top:13px;
+}
+
+.quantity button{
+ width:29px;
+ height:29px;
+ border:1px solid #ddd;
+ background:white;
+ font-size:17px;
+ color:#333;
+}
+
+.quantity button:hover{
+ background:#252831;
+ color:white;
+}
+
+.quantity span{
+ font-size:13px;
+ font-weight:700;
+}
+
+.item-actions{
+ text-align:right;
+}
+
+.item-total{
+ font-size:14px;
+ font-weight:800;
+ white-space:nowrap;
+}
+
+.remove-btn{
+ background:none;
+ color:#a47b55;
+ border:0;
+ margin-top:15px;
+ font-size:11px;
+ text-decoration:underline;
+}
+
+.remove-btn:hover{
+ color:#c0392b;
+}
+
+/* EMPTY CART */
+
+.empty-cart{
+ text-align:center;
+ padding:55px 15px;
+}
+
+.empty-cart img{
+ width:130px;
+ height:110px;
+ object-fit:contain;
+ margin:0 auto 20px;
+}
+
+.empty-cart h3{
+ font-family:'Playfair Display',serif;
+ font-size:25px;
+ margin-bottom:10px;
+}
+
+.empty-cart p{
+ font-size:13px;
+ color:#888;
+ margin-bottom:22px;
+}
+
+.shop-btn{
+ display:inline-block;
+ background:#252831;
+ color:white;
+ padding:13px 25px;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+.shop-btn:hover{
+ background:#a47b55;
+}
+
+/* CONTINUE SHOPPING */
+
+.continue{
+ display:inline-block;
+ margin-top:23px;
+ font-size:12px;
+ color:#a47b55;
+ font-weight:700;
+}
+
+.continue:hover{
+ text-decoration:underline;
+}
+
+/* SUMMARY */
+
+.summary-box h2{
+ font-family:'Playfair Display',serif;
+ font-size:24px;
+ margin-bottom:23px;
+}
+
+.summary-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:18px 0;
+ color:#777;
+ font-size:13px;
+}
+
+.summary-row strong{
+ color:#252831;
+}
+
+.summary-divider{
+ border-top:1px solid #eee;
+ margin:20px 0;
+}
+
+.grand-total{
+ font-size:17px;
+ font-weight:800;
+ color:#252831;
+}
+
+.checkout-btn{
+ width:100%;
+ background:#252831;
+ color:white;
+ padding:16px;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+ border:0;
+ margin-top:20px;
+}
+
+.checkout-btn:hover{
+ background:#a47b55;
+}
+
+.secure-note{
+ text-align:center;
+ color:#999;
+ font-size:11px;
+ margin-top:17px;
+ line-height:1.7;
+}
+
+.delivery-note{
+ background:#f5f1eb;
+ padding:14px;
+ font-size:11px;
+ color:#777;
+ line-height:1.7;
+ margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+ background:#252831;
+ color:white;
+ padding:45px 8% 20px;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+
+footer h3{
+ font-size:23px;
+}
+
+footer h3 span{
+ color:#c09a75;
+}
+
+footer h4{
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+footer p,
+footer a{
+ display:block;
+ color:#b7b7b7;
+ font-size:12px;
+ line-height:2;
+}
+
+footer a:hover{
+ color:white;
+}
+
+.copyright{
+ border-top:1px solid #454750;
+ text-align:center;
+ margin-top:30px;
+ padding-top:20px;
+ color:#aaa;
+ font-size:11px;
+}
+
+/* CHECKOUT MODAL */
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:500;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal.show{
+ display:flex;
+}
+
+.modal-content{
+ background:white;
+ padding:35px;
+ width:100%;
+ max-width:420px;
+ text-align:center;
+ border-radius:8px;
+}
+
+.modal-content h2{
+ font-family:'Playfair Display',serif;
+ font-size:27px;
+ margin-bottom:12px;
+}
+
+.modal-content p{
+ color:#777;
+ font-size:13px;
+ line-height:1.8;
+ margin-bottom:20px;
+}
+
+.modal-content button{
+ background:#252831;
+ color:white;
+ padding:13px 25px;
+ border:0;
+ font-weight:700;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+ .container{padding:40px 5% 60px}
+ .cart-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+ header{
+  padding:15px 5%;
+  flex-wrap:wrap;
+  gap:15px;
+ }
+
+ nav{
+  order:3;
+  width:100%;
+  justify-content:space-between;
+  gap:5px;
+ }
+
+ nav a{font-size:11px}
+
+ .page-banner{padding:38px 15px}
+ .page-banner h1{font-size:34px}
+
+ .container{padding:30px 4% 50px}
+
+ .cart-box,.summary-box{padding:15px}
+
+ .cart-item{
+  grid-template-columns:80px 1fr;
+  gap:12px;
+ }
+
+ .cart-image{
+  width:80px;
+  height:90px;
+ }
+
+ .item-actions{
+  grid-column:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+ }
+
+ .remove-btn{margin-top:0}
+
+ .footer-grid{
+  grid-template-columns:1fr 1fr;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ A BETTER SHOPPING EXPERIENCE STARTS HERE
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+ <a href="index.html" class="logo">
+  NOVA<span>STORE.</span>
+ </a>
+
+ <nav>
+  <a href="index.html">HOME</a>
+  <a href="products.html">SHOP</a>
+  <a href="index.html#categories">CATEGORIES</a>
+  <a href="contact.html">CONTACT</a>
+ </nav>
+
+ <a href="cart.html" class="cart-link">CART 🛒</a>
+
+</header>
+
+<!-- PAGE BANNER -->
+
+<section class="page-banner">
+ <div class="small-title">YOUR SELECTED ITEMS</div>
+ <h1>Shopping Cart</h1>
+ <p>Review your selection before completing your order.</p>
+</section>
+
+<!-- MAIN -->
+
+<main class="container">
+
+ <div class="cart-heading">
+  <h2>Your Shopping Bag</h2>
+  <p id="itemCount">0 items in your cart</p>
+ </div>
+
+ <div class="cart-layout">
+
+  <!-- CART ITEMS -->
+
+  <div class="cart-box">
+
+   <div class="cart-header">
+    <span>PRODUCT DETAILS</span>
+    <span>YOUR SELECTION</span>
+   </div>
+
+   <div id="cartItems"></div>
+
+   <a href="products.html" class="continue">
+    ← CONTINUE SHOPPING
+   </a>
+
+  </div>
+
+  <!-- ORDER SUMMARY -->
+
+  <div class="summary-box">
+
+   <h2>Order Summary</h2>
+
+   <div class="summary-row">
+    <span>Subtotal</span>
+    <strong id="subtotal">Rs. 0</strong>
+   </div>
+
+   <div class="summary-row">
+    <span>Delivery Charges</span>
+    <strong id="delivery">Rs. 0</strong>
+   </div>
+
+   <div class="summary-divider"></div>
+
+   <div class="summary-row grand-total">
+    <span>Total Amount</span>
+    <strong id="total">Rs. 0</strong>
+   </div>
+
+   <button class="checkout-btn" onclick="checkout()">
+    PROCEED TO CHECKOUT →
+   </button>
+
+   <div class="secure-note">
+    Secure shopping experience<br>
+    Thank you for choosing NovaStore.
+   </div>
+
+   <div class="delivery-note">
+    <strong>Delivery Information</strong><br>
+    A flat delivery charge of Rs. 200 applies to orders.
+    Delivery and payment are simulated in this student project.
+   </div>
+
+  </div>
+
+ </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <div class="footer-grid">
+
+  <div>
+   <h3>NOVA<span>STORE.</span></h3>
+   <p style="margin-top:12px;max-width:270px">
+    Modern essentials, timeless style and quality
+    products for your everyday lifestyle.
+   </p>
+  </div>
+
+  <div>
+   <h4>QUICK LINKS</h4>
+   <a href="index.html">Home</a>
+   <a href="products.html">Products</a>
+   <a href="cart.html">Shopping Cart</a>
+  </div>
+
+  <div>
+   <h4>SUPPORT</h4>
+   <a href="contact.html">Contact Us</a>
+   <a href="contact.html">Customer Support</a>
+  </div>
+
+ </div>
+
+ <div class="copyright">
+  © 2026 NovaStore. All Rights Reserved.
+ </div>
+
+</footer>
+
+<!-- CHECKOUT MESSAGE -->
+
+<div class="modal" id="checkoutModal">
+
+ <div class="modal-content">
+
+  <h2>Thank You!</h2>
+
+  <p>
+   Your demo order has been placed successfully.
+   We appreciate you shopping with NovaStore.
+  </p>
+
+  <button onclick="closeModal()">CONTINUE SHOPPING</button>
+
+ </div>
+
+</div>
+
+<script>
+
+// PRODUCT INFORMATION
+// These IDs, prices and images match the Products page.
+
+const products = [
+
+ {
+  id:1,
+  name:"Classic Sneakers",
+  category:"Fashion",
+  price:3500,
+  image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:2,
+  name:"Wireless Headphones",
+  category:"Electronics",
+  price:4200,
+  image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:3,
+  name:"Classic Watch",
+  category:"Accessories",
+  price:2800,
+  image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:4,
+  name:"Travel Backpack",
+  category:"Fashion",
+  price:2500,
+  image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:5,
+  name:"Smart Speaker",
+  category:"Electronics",
+  price:5200,
+  image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:6,
+  name:"Sunglasses",
+  category:"Accessories",
+  price:1800,
+  image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:7,
+  name:"Casual Jacket",
+  category:"Fashion",
+  price:4500,
+  image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:8,
+  name:"Digital Camera",
+  category:"Electronics",
+  price:12500,
+  image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&auto=format&fit=crop&q=85"
+ },
+
+ {
+  id:9,
+  name:"Premium Handbag",
+  category:"Lifestyle",
+  price:3900,
+  image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&auto=format&fit=crop&q=85"
+ }
+
+];
+
+// GET CART
+
+function getCart(){
+
+ return JSON.parse(localStorage.getItem("cart"))||[];
+
+}
+
+// SAVE CART
+
+function saveCart(cart){
+
+ localStorage.setItem("cart",JSON.stringify(cart));
+
+ renderCart();
+
+}
+
+// DISPLAY CART
+
+function renderCart(){
+
+ const cart=getCart();
+
+ const cartItems=document.getElementById("cartItems");
+
+ const itemCount=document.getElementById("itemCount");
+
+ const subtotalElement=document.getElementById("subtotal");
+
+ const deliveryElement=document.getElementById("delivery");
+
+ const totalElement=document.getElementById("total");
+
+ const totalQuantity=cart.reduce(
+  (sum,item)=>sum+item.quantity,0
+ );
+
+ itemCount.textContent=
+  totalQuantity+" items in your cart";
+
+ // EMPTY CART
+
+ if(cart.length===0){
+
+  cartItems.innerHTML=`
+
+   <div class="empty-cart">
+
+    <h3>Your Shopping Bag is Empty</h3>
+
+    <p>
+     Looks like you haven't added anything yet.
+     Discover something special in our collection.
+    </p>
+
+    <a href="products.html" class="shop-btn">
+     EXPLORE PRODUCTS →
+    </a>
+
+   </div>
+
+  `;
+
+  subtotalElement.textContent="Rs. 0";
+  deliveryElement.textContent="Rs. 0";
+  totalElement.textContent="Rs. 0";
+
+  return;
+
+ }
+
+ // PRODUCT CARDS
+
+ cartItems.innerHTML=cart.map(item=>{
+
+  const product=products.find(p=>p.id===item.id);
+
+  const image=product ? product.image : "";
+
+  const category=product ? product.category : "Product";
+
+  return `
+
+   <div class="cart-item">
+
+    <div class="cart-image">
+
+     <img src="${image}" alt="${item.name}">
+
+    </div>
+
+    <div class="product-details">
+
+     <div class="product-category">${category}</div>
+
+     <h3>${item.name}</h3>
+
+     <div class="price">
+      Rs. ${item.price.toLocaleString("en-PK")}
+     </div>
+
+     <div class="quantity">
+
+      <button onclick="changeQuantity(${item.id},-1)">−</button>
+
+      <span>${item.quantity}</span>
+
+      <button onclick="changeQuantity(${item.id},1)">+</button>
+
+     </div>
+
+    </div>
+
+    <div class="item-actions">
+
+     <div class="item-total">
+      Rs. ${(item.price*item.quantity).toLocaleString("en-PK")}
+     </div>
+
+     <button class="remove-btn" onclick="removeItem(${item.id})">
+      Remove
+     </button>
+
+    </div>
+
+   </div>
+
+  `;
+
+ }).join("");
+
+ // PRICE CALCULATION
+
+ const subtotal=cart.reduce(
+  (sum,item)=>sum+(item.price*item.quantity),0
+ );
+
+ const delivery=subtotal>0?200:0;
+
+ const total=subtotal+delivery;
+
+ subtotalElement.textContent=
+  "Rs. "+subtotal.toLocaleString("en-PK");
+
+ deliveryElement.textContent=
+  "Rs. "+delivery.toLocaleString("en-PK");
+
+ totalElement.textContent=
+  "Rs. "+total.toLocaleString("en-PK");
+
+}
+
+// QUANTITY CHANGE
+
+function changeQuantity(id,amount){
+
+ let cart=getCart();
+
+ let item=cart.find(p=>p.id===id);
+
+ if(!item)return;
+
+ item.quantity+=amount;
+
+ if(item.quantity<=0){
+
+  cart=cart.filter(p=>p.id!==id);
+
+ }
+
+ saveCart(cart);
+
+}
+
+// REMOVE PRODUCT
+
+function removeItem(id){
+
+ let cart=getCart();
+
+ cart=cart.filter(p=>p.id!==id);
+
+ saveCart(cart);
+
+}
+
+// CHECKOUT
+
+function checkout(){
+
+ const cart=getCart();
+
+ if(cart.length===0){
+
+  alert("Your shopping cart is empty!");
+
+  return;
+
+ }
+
+ document.getElementById("checkoutModal").classList.add("show");
+
+}
+
+// CLOSE CHECKOUT
+
+function closeModal(){
+
+ localStorage.removeItem("cart");
+
+ document.getElementById("checkoutModal").classList.remove("show");
+
+ renderCart();
+
+}
+
+// INITIALIZE
+
+renderCart();
+
+</script>
+
+</body>
+</html>

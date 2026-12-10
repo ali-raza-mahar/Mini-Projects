@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaStore | Modern Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#20232b}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+button{font-family:inherit;cursor:pointer;border:0}
+.topbar{
+ background:#20232b;color:white;text-align:center;
+ padding:10px;font-size:12px;letter-spacing:1px
+}
+header{
+ height:82px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:white;position:sticky;
+ top:0;z-index:100;border-bottom:1px solid #eee
+}
+.logo{font-size:29px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:#a17b56}
+nav{display:flex;gap:30px}
+nav a{font-size:14px;font-weight:600;color:#444}
+nav a:hover{color:#a17b56}
+.header-right{display:flex;align-items:center;gap:20px}
+.search-link{font-size:14px}
+.cart-link{font-weight:700;font-size:14px}
+.hero{
+ min-height:570px;display:grid;grid-template-columns:1fr 1fr;
+ background:#eee9e2;overflow:hidden
+}
+.hero-content{
+ padding:90px 12% 80px 15%;
+ display:flex;flex-direction:column;justify-content:center
+}
+.eyebrow{font-size:12px;letter-spacing:3px;color:#92704f;font-weight:700;margin-bottom:20px}
+.hero h1{
+ font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,66px);
+ line-height:1.12;font-weight:600;margin-bottom:22px
+}
+.hero p{font-size:15px;color:#666;line-height:1.9;max-width:420px;margin-bottom:30px}
+.primary-btn{
+ display:inline-block;background:#20232b;color:white;padding:16px 30px;
+ font-size:13px;font-weight:700;letter-spacing:1px;width:max-content;
+ transition:.3s
+}
+.primary-btn:hover{background:#a17b56;transform:translateY(-2px)}
+.hero-image{height:570px}
+.hero-image img{height:100%;object-position:center}
+.benefits{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:30px 8%;border-bottom:1px solid #eee;gap:20px
+}
+.benefit{text-align:center}
+.benefit strong{font-size:13px;display:block;margin-bottom:6px}
+.benefit span{font-size:12px;color:#888}
+.section{padding:85px 8%}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading .eyebrow{margin-bottom:12px}
+.section-heading h2{
+ font-family:'Playfair Display',serif;font-size:38px;font-weight:600
+}
+.section-heading p{font-size:14px;color:#888;margin-top:12px}
+.categories{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px
+}
+.category{position:relative;height:390px;overflow:hidden;background:#eee}
+.category img{height:100%;transition:transform .6s}
+.category:hover img{transform:scale(1.06)}
+.category-label{
+ position:absolute;bottom:0;left:0;width:100%;padding:25px;
+ color:white;background:linear-gradient(transparent,#0009)
+}
+.category-label h3{font-size:25px;margin-bottom:6px}
+.category-label a{font-size:12px;letter-spacing:1px;border-bottom:1px solid white;padding-bottom:4px}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:24px
+}
+.product-card{position:relative}
+.product-image{height:330px;background:#f4f1ed;overflow:hidden;position:relative}
+.product-image img{height:100%;transition:transform .5s}
+.product-card:hover .product-image img{transform:scale(1.05)}
+.tag{
+ position:absolute;top:14px;left:14px;background:white;
+ padding:7px 11px;font-size:10px;font-weight:700;letter-spacing:1px
+}
+.product-info{padding:17px 2px}
+.product-info h3{font-size:15px;font-weight:600}
+.product-info p{color:#9b7756;font-weight:700;font-size:14px;margin-top:9px}
+.add-btn{
+ margin-top:13px;width:100%;background:#20232b;color:white;
+ padding:13px;font-size:12px;font-weight:700;letter-spacing:1px
+}
+.add-btn:hover{background:#a17b56}
+.promo{
+ min-height:390px;display:grid;grid-template-columns:1fr 1fr;
+ background:#e9e3db;overflow:hidden
+}
+.promo-image img{height:100%;min-height:390px}
+.promo-content{
+ display:flex;flex-direction:column;justify-content:center;
+ padding:60px 12%
+}
+.promo-content h2{
+ font-family:'Playfair Display',serif;font-size:42px;line-height:1.2;margin-bottom:18px
+}
+.promo-content p{color:#686868;line-height:1.8;margin-bottom:25px;font-size:14px}
+.testimonials{background:#f8f6f3}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:white;padding:30px}
+.stars{color:#b18a61;letter-spacing:3px;margin-bottom:15px}
+.review p{font-size:14px;color:#666;line-height:1.8}
+.review h4{margin-top:20px;font-size:13px}
+.newsletter{text-align:center;padding:75px 20px}
+.newsletter h2{font-family:'Playfair Display',serif;font-size:35px}
+.newsletter p{color:#888;margin:12px 0 25px;font-size:14px}
+.newsletter form{display:flex;max-width:480px;margin:auto}
+.newsletter input{flex:1;min-width:0;padding:15px;border:1px solid #ddd;outline:none}
+.newsletter button{background:#20232b;color:white;padding:0 22px;font-weight:700}
+footer{background:#20232b;color:white;padding:55px 8% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px}
+.footer-brand p{color:#aaa;line-height:1.8;font-size:13px;margin-top:15px;max-width:280px}
+footer h4{font-size:14px;margin-bottom:18px}
+footer a{display:block;color:#aaa;font-size:13px;margin-bottom:12px}
+footer a:hover{color:white}
+.copyright{border-top:1px solid #444;margin-top:40px;padding-top:22px;text-align:center;color:#aaa;font-size:12px}
+@media(max-width:850px){
+ header{padding:0 4%}
+ nav{gap:13px}
+ nav a{font-size:12px}
+ .hero-content{padding:55px 8%}
+ .hero{min-height:470px}
+ .hero-image{height:470px}
+ .product-image{height:250px}
+ .category{height:300px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ header{height:auto;padding:17px 5%;flex-wrap:wrap;gap:15px}
+ .logo{font-size:25px}
+ nav{order:3;width:100%;justify-content:space-between;gap:5px}
+ nav a{font-size:11px}
+ .header-right{gap:12px}
+ .search-link{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero-content{padding:65px 8%}
+ .hero h1{font-size:45px}
+ .hero-image{height:340px}
+ .benefits{grid-template-columns:1fr 1fr;padding:25px 5%}
+ .section{padding:55px 6%}
+ .section-heading h2{font-size:31px}
+ .categories{grid-template-columns:1fr}
+ .category{height:350px}
+ .products{grid-template-columns:1fr 1fr;gap:13px}
+ .product-image{height:190px}
+ .product-info h3{font-size:13px}
+ .product-info p{font-size:13px}
+ .add-btn{font-size:10px;padding:11px 5px}
+ .promo{grid-template-columns:1fr}
+ .promo-image img{height:280px;min-height:0}
+ .promo-content{padding:45px 8%}
+ .promo-content h2{font-size:34px}
+ .reviews{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+ .newsletter h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ FREE SHIPPING ON ORDERS ABOVE RS. 5,000
+</div>
+
+<header>
+ <a href="index.html" class="logo">NOVA<span>STORE.</span></a>
+
+ <nav>
+  <a href="index.html">HOME</a>
+  <a href="products.html">SHOP</a>
+  <a href="#categories">CATEGORIES</a>
+  <a href="contact.html">CONTACT</a>
+ </nav>
+
+ <div class="header-right">
+  <a href="products.html" class="search-link">Search</a>
+  <a href="cart.html" class="cart-link">CART 🛒</a>
+ </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">NEW SEASON COLLECTION</div>
+  <h1>Style That Speaks For You.</h1>
+  <p>
+   Discover a world of modern essentials, timeless fashion
+   and everyday accessories. Find your style with NovaStore.
+  </p>
+  <a href="products.html" class="primary-btn">EXPLORE COLLECTION →</a>
+ </div>
+
+ <div class="hero-image">
+  <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop&q=85" alt="Fashion collection">
+ </div>
+</section>
+
+<!-- BENEFITS -->
+<div class="benefits">
+ <div class="benefit">
+  <strong>FREE SHIPPING</strong>
+  <span>On selected orders</span>
+ </div>
+ <div class="benefit">
+  <strong>QUALITY PRODUCTS</strong>
+  <span>Selected for you</span>
+ </div>
+ <div class="benefit">
+  <strong>EASY SHOPPING</strong>
+  <span>Simple and convenient</span>
+ </div>
+ <div class="benefit">
+  <strong>SUPPORT</strong>
+  <span>We're here to help</span>
+ </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+ <div class="section-heading">
+  <div class="eyebrow">EXPLORE OUR STORE</div>
+  <h2>Shop By Category</h2>
+  <p>Discover something special in every collection.</p>
+ </div>
+
+ <div class="categories">
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop&q=85" alt="Fashion collection">
+   <div class="category-label">
+    <h3>Fashion</h3>
+    <a href="products.html">SHOP COLLECTION →</a>
+   </div>
+  </div>
+
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=85" alt="Headphones">
+   <div class="category-label">
+    <h3>Electronics</h3>
+    <a href="products.html">SHOP COLLECTION →</a>
+   </div>
+  </div>
+
+  <div class="category">
+   <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=85" alt="Watch collection">
+   <div class="category-label">
+    <h3>Accessories</h3>
+    <a href="products.html">SHOP COLLECTION →</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" style="background:#f8f6f3">
+ <div class="section-heading">
+  <div class="eyebrow">HANDPICKED FOR YOU</div>
+  <h2>Trending Products</h2>
+  <p>Our favourite picks, selected just for you.</p>
+ </div>
+
+ <div class="products">
+
+  <div class="product-card">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&auto=format&fit=crop&q=85" alt="Red sneakers">
+    <span class="tag">BESTSELLER</span>
+   </div>
+   <div class="product-info">
+    <h3>Classic Sneakers</h3>
+    <p>Rs. 3,500</p>
+    <button class="add-btn" onclick="addToCart(1)">ADD TO CART +</button>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=85" alt="Wireless headphones">
+    <span class="tag">POPULAR</span>
+   </div>
+   <div class="product-info">
+    <h3>Wireless Headphones</h3>
+    <p>Rs. 4,200</p>
+    <button class="add-btn" onclick="addToCart(2)">ADD TO CART +</button>
+   </div>
+  </div>
+
+  <div class="product-card">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=85" alt="Classic wrist watch">
+    <span class="tag">NEW</span>
+   </div>
+   <div class="product-info">
+    <h3>Classic Watch</h3>
+    <p>Rs. 2,800</p>
+    <button class="add-btn" onclick="addToCart(3)">ADD TO CART +</button>
+   </div>
+  </div>
+
+ </div>
+
+ <div style="text-align:center;margin-top:40px">
+  <a href="products.html" class="primary-btn">VIEW ALL PRODUCTS →</a>
+ </div>
+</section>
+
+<!-- PROMOTION SECTION -->
+<section style="padding:0">
+ <div class="promo">
+  <div class="promo-image">
+   <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&auto=format&fit=crop&q=85" alt="Fashion wardrobe collection">
+  </div>
+
+  <div class="promo-content">
+   <div class="eyebrow">YOUR STYLE, YOUR STORY</div>
+   <h2>Everyday Essentials. Extraordinary Style.</h2>
+   <p>
+    Refresh your wardrobe and discover products
+    that make every day feel a little more special.
+   </p>
+   <a href="products.html" class="primary-btn">SHOP NOW →</a>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="section testimonials">
+ <div class="section-heading">
+  <div class="eyebrow">CUSTOMER FEEDBACK</div>
+  <h2>What People Say</h2>
+  <p>A shopping experience designed around you.</p>
+ </div>
+
+ <div class="reviews">
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"Beautiful collection and a very easy shopping experience. I loved the clean presentation."</p>
+   <h4>— Sarah K.</h4>
+  </div>
+
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"The website is simple to use and the product selection is really nice."</p>
+   <h4>— Ayesha M.</h4>
+  </div>
+
+  <div class="review">
+   <div class="stars">★★★★★</div>
+   <p>"A lovely online store with a modern look. Finding products is very convenient."</p>
+   <h4>— Hamza R.</h4>
+  </div>
+ </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+ <h2>Stay In The Loop</h2>
+ <p>Subscribe for updates about new collections and special offers.</p>
+
+ <form id="newsletterForm">
+  <input type="email" placeholder="Enter your email address" required>
+  <button type="submit">SUBSCRIBE</button>
+ </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-grid">
+  <div class="footer-brand">
+   <div class="logo">NOVA<span>STORE.</span></div>
+   <p>Discover modern essentials, timeless styles and everyday favourites. Your shopping destination.</p>
+  </div>
+
+  <div>
+   <h4>SHOP</h4>
+   <a href="products.html">All Products</a>
+   <a href="products.html">Fashion</a>
+   <a href="products.html">Electronics</a>
+   <a href="products.html">Accessories</a>
+  </div>
+
+  <div>
+   <h4>QUICK LINKS</h4>
+   <a href="index.html">Home</a>
+   <a href="cart.html">Shopping Cart</a>
+   <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div>
+   <h4>CONTACT</h4>
+   <a href="contact.html">Customer Support</a>
+   <a href="mailto:support@novastore.com">Email Us</a>
+   <a href="contact.html">Help Center</a>
+  </div>
+ </div>
+
+ <div class="copyright">
+  © 2026 NovaStore. All Rights Reserved.
+ </div>
+</footer>
+
+<script>
+const products=[
+ {id:1,name:"Classic Sneakers",price:3500,emoji:"👟"},
+ {id:2,name:"Wireless Headphones",price:4200,emoji:"🎧"},
+ {id:3,name:"Classic Watch",price:2800,emoji:"⌚"},
+ {id:4,name:"Travel Backpack",price:2500,emoji:"🎒"},
+ {id:5,name:"Smart Speaker",price:5200,emoji:"🔊"},
+ {id:6,name:"Sunglasses",price:1800,emoji:"🕶️"}
+];
+
+function addToCart(id){
+ let cart=JSON.parse(localStorage.getItem("cart"))||[];
+ let item=cart.find(p=>p.id===id);
+
+ if(item){
+  item.quantity++;
+ }else{
+  let product=products.find(p=>p.id===id);
+  cart.push({...product,quantity:1});
+ }
+
+ localStorage.setItem("cart",JSON.stringify(cart));
+ alert("Product successfully added to your cart!");
+}
+
+document.getElementById("newsletterForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Thank you for subscribing!");
+ this.reset();
+});
+</script>
+
+</body>
+</html>
