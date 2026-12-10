@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RABIA Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header><h1>🏁 RABIA <span>RACING</span></h1><p>CHOOSE • PLAY • WIN</p></header>
+
+    <div id="startScreen" class="card">
+      <div class="big-car" id="bigCar">🚕</div>
+      <h2>Welcome RABIA!</h2>
+
+      <!-- 3 COLORFUL BUTTONS -->
+      <div class="options">
+        <button class="opt road-opt" onclick="selectTab('roadTab', this)">🛣️<b>ROAD</b><span>Change Road</span></button>
+        <button class="opt car-opt-btn" onclick="selectTab('carTab', this)">🎨<b>CAR</b><span>Change Colour</span></button>
+        <button class="opt speed-opt" onclick="selectTab('speedTab', this)">⚡<b>SPEED</b><span>Race Speed</span></button>
+      </div>
+
+      <!-- ROAD PAGE -->
+      <div id="roadTab" class="tab hidden">
+        <h3>🛣️ Choose Your Road</h3>
+        <div id="roadPreview" class="road-preview city-preview">🏙️ CITY ROAD</div>
+        <div class="road-picker">
+          <button class="road-btn city-btn active" onclick="pickRoad('city', this)">🏙️ City</button>
+          <button class="road-btn desert-btn" onclick="pickRoad('desert', this)">🏜️ Desert</button>
+          <button class="road-btn night-btn" onclick="pickRoad('night', this)">🌙 Night</button>
+        </div>
+        <p class="small">Upar preview me road nazar aa raha hai!</p>
+      </div>
+
+      <!-- CAR PAGE -->
+      <div id="carTab" class="tab">
+        <h3>🎨 Choose Car Colour</h3>
+        <div class="preview"><div id="previewCar">🚕</div><p id="previewText">Red Taxi</p></div>
+        <div class="car-picker">
+          <button class="car-opt red-btn active" onclick="pickColor('red', this)">❤️<span>Red</span></button>
+          <button class="car-opt pink-btn" onclick="pickColor('pink', this)">🩷<span>Pink</span></button>
+          <button class="car-opt blue-btn" onclick="pickColor('blue', this)">💙<span>Blue</span></button>
+          <button class="car-opt purple-btn" onclick="pickColor('purple', this)">💜<span>Purple</span></button>
+          <button class="car-opt black-btn" onclick="pickColor('black', this)">🖤<span>Black</span></button>
+        </div>
+      </div>
+
+      <!-- SPEED PAGE -->
+      <div id="speedTab" class="tab hidden">
+        <h3>⚡ Choose Speed</h3>
+        <div class="speed-picker">
+          <button class="speed-btn slow-btn" onclick="pickSpeed('slow', this)">🐢 SLOW</button>
+          <button class="speed-btn normal-btn active" onclick="pickSpeed('normal', this)">🚗 NORMAL</button>
+          <button class="speed-btn fast-btn" onclick="pickSpeed('fast', this)">🚀 FAST</button>
+        </div>
+        <p class="small">Abhi: <b id="speedShow">NORMAL</b></p>
+      </div>
+
+      <button id="startBtn" class="btn-primary">▶️ START RACE</button>
+      <p class="high">🏆 High Score: <b id="highScoreText">0</b></p>
+    </div>
+
+    <div id="gameScreen" class="card hidden">
+      <div class="hud"><div>⭐ <b id="score">0</b></div><div>🪙 <b id="coins">0</b></div><div>⚡ <b id="level">1</b></div></div>
+      <div class="progress"><div id="fuelBar"></div></div>
+      <p class="fuel-label">⛽ Fuel - <span id="roadNameShow">CITY ROAD</span></p>
+      <div id="road"><div id="player">🚕</div></div>
+      <div class="controls">
+        <button id="leftBtn" class="left-btn">⬅️ LEFT</button>
+        <button id="upBtn" class="up-btn">⬆️ FAST</button>
+        <button id="downBtn" class="down-btn">⬇️ SLOW</button>
+        <button id="rightBtn" class="right-btn">RIGHT ➡️</button>
+      </div>
+      <div class="controls2"><button id="pauseBtn">⏸️ Pause</button><button id="soundBtn">🔊 Sound: ON</button></div>
+    </div>
+
+    <div id="gameOverScreen" class="card hidden">
+      <h2 class="gameover">💥 GAME OVER</h2>
+      <div class="result-box"><p>⭐ Score: <b id="finalScore">0</b></p><p>🪙 Coins: <b id="finalCoins">0</b></p><p>🏆 High: <b id="finalHigh">0</b></p></div>
+      <button id="playAgainBtn" class="btn-primary">🔄 PLAY AGAIN</button>
+      <button id="changeCarBtn" class="btn-secondary">🎨 BACK TO MENU</button>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
