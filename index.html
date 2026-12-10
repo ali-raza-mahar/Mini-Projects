@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MathMaster Pro - Scientific Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <!-- Calculator Header -->
+        <header class="calculator-header">
+            <div>
+                <h1>MathMaster</h1>
+                <p>Scientific Calculator</p>
+            </div>
+
+            <span class="pro-label">PRO</span>
+        </header>
+
+
+        <!-- Calculator Display -->
+        <section class="display">
+
+            <div class="display-top">
+                <button id="modeBtn" class="mode-btn" data-action="toggle-mode">
+                    DEG
+                </button>
+
+                <span id="history">Ready</span>
+            </div>
+
+            <div id="expression" class="expression">0</div>
+
+            <div id="result" class="result">0</div>
+
+        </section>
+
+
+        <!-- Calculator Buttons -->
+        <section class="buttons">
+
+            <!-- Row 1 -->
+            <button class="function" data-value="sin(">sin</button>
+            <button class="function" data-value="cos(">cos</button>
+            <button class="function" data-value="tan(">tan</button>
+            <button class="function" data-value="log(">log</button>
+            <button class="function" data-value="ln(">ln</button>
+            <button class="danger" data-action="clear">AC</button>
+
+            <!-- Row 2 -->
+            <button class="function" data-value="asin(">sin⁻¹</button>
+            <button class="function" data-value="acos(">cos⁻¹</button>
+            <button class="function" data-value="atan(">tan⁻¹</button>
+            <button class="function" data-value="sqrt(">√</button>
+            <button class="function" data-value="cbrt(">∛</button>
+            <button class="danger" data-action="delete">DEL</button>
+
+            <!-- Row 3 -->
+            <button class="function" data-value="^2">x²</button>
+            <button class="function" data-value="^">xʸ</button>
+            <button class="function" data-value="!">n!</button>
+            <button class="function" data-value="abs("> |x| </button>
+            <button class="function" data-value="pi">π</button>
+            <button class="function" data-value="e">e</button>
+
+            <!-- Row 4 -->
+            <button class="function" data-value="nPr(">nPr</button>
+            <button class="function" data-value="nCr(">nCr</button>
+            <button class="function" data-value="(">(</button>
+            <button class="function" data-value=")">)</button>
+            <button class="function" data-value="%">%</button>
+            <button class="function" data-action="answer">Ans</button>
+
+            <!-- Row 5 -->
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="/">÷</button>
+            <button class="operator" data-value="*">×</button>
+            <button class="operator" data-value="-">−</button>
+
+            <!-- Row 6 -->
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button class="operator" data-value="+">+</button>
+            <button data-value=".">.</button>
+            <button data-value="00">00</button>
+
+            <!-- Row 7 -->
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button data-value="0">0</button>
+            <button class="operator" data-value="^">^</button>
+            <button class="equals" data-action="calculate">=</button>
+
+        </section>
+
+
+        <!-- Calculator Footer -->
+        <footer class="calculator-footer">
+            <span>Scientific Calculator</span>
+            <span>Keyboard Supported</span>
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
