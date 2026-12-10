@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart To-Do - My Tasks</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>✨ Smart<span>Todo</span></h2>
+    <p class="user">Hello, RABIA 👋</p>
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-page="tasks">📝 My Tasks</button>
+      <button class="nav-btn" data-page="completed">✅ Completed</button>
+      <button class="nav-btn" data-page="calendar">📅 Calendar</button>
+    </nav>
+    <button id="darkBtn">🌙 Dark Mode</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active."
+      <h1><b>Good Morning RABIA! 👋</b></h1>
+      <p class="subtitle">Focuse on today's work.</p>
+      <div class="cards">
+        <div class="card purple"><h3 id="totalTasks">0</h3><p>Total Tasks</p></div>
+        <div class="card orange"><h3 id="pendingTasks">0</h3><p>Pending</p></div>
+        <div class="card green"><h3 id="doneTasks">0</h3><p>Completed</p></div>
+      </div>
+      <div class="progress-box">
+        <p>Today's Progress <span id="progressText">0%</span></p>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+      <h3>🔥 Today's Top Priority</h3>
+      <div id="priorityList"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="page">
+      <h1>My Tasks</h1>
+      <div class="add-box">
+        <input type="text" id="taskInput" placeholder="Naya kaam likho... e.g Homework karna hai">
+        <select id="category">
+          <option value="Study">📚 Study</option>
+          <option value="Work">💼 Work</option>
+          <option value="Personal">👤 Personal</option>
+          <option value="Shopping">🛒 Shopping</option>
+        </select>
+        <select id="priority">
+          <option value="High">🔴 High</option>
+          <option value="Medium">🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+        <input type="date" id="taskDate">
+        <button id="addBtn">+ Add Task</button>
+      </div>
+
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+        <select id="filter">
+          <option value="All">All Tasks</option>
+          <option value="High">High Priority</option>
+          <option value="Study">Study Only</option>
+          <option value="Work">Work Only</option>
+        </select>
+      </div>
+      <ul id="taskList"></ul>
+    </section>
+
+    <!-- COMPLETED -->
+    <section id="completed" class="page">
+      <h1>✅ Completed Tasks</h1>
+      <p class="subtitle">Well Done!.</p>
+      <ul id="completedList"></ul>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="page">
+      <h1>📅 Calendar</h1>
+      <p class="subtitle"Punjab College Depalpur.</p>
+      <div id="calendarBox"></div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

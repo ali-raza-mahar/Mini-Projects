@@ -1,0 +1,47 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+/* YAHAN SE POORI SCREEN KA COLOUR CONTROL HOTA HAI - MEDIUM / COLD DRINK WALE */
+body[data-theme="dashboard"]{--main:#7C3AED; --main2:#9333EA; --bg:#067487}
+body[data-theme="tasks"]{--main:#2563EB; --main2:#0EA5E9; --bg:#83b503}
+body[data-theme="completed"]{--main:#16A34A; --main2:#22C55E; --bg:#08cb4c}
+body[data-theme="calendar"]{--main:#EC4899; --main2:#F97316; --bg:#c30872}
+
+body{background:var(--bg);color:#1e1e2e;transition:0.4s}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:#f84e67;padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:4px 0 25px rgba(0,0,0,0.06);border-radius:0 25px 25px 0}
+.sidebar h2{font-size:26px}.sidebar h2 span{color:var(--main)}
+.user{color:#531d1d;font-size:14px;background:#F3F4F6;padding:10px 12px;border-radius:12px}
+.nav-btn{width:100%;text-align:left;padding:14px 15px;border:none;background:transparent;border-radius:14px;cursor:pointer;font-size:15px;margin-bottom:8px;font-weight:500;transition:0.3s}
+.nav-btn:hover{background:#F3F4F6;transform:translateX(4px)}
+.nav-btn.active{background:var(--main);color:#fff;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+#darkBtn{margin-top:auto;padding:13px;border:none;border-radius:14px;background:#111;color:#fff;cursor:pointer;font-weight:600}
+main{flex:1;padding:32px}
+.page{display:none}.page.active{display:block;animation:fade 0.4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:50px}.subtitle{color:#252525;margin:6px 0 22px}
+.cards{display:flex;gap:15px;flex-wrap:wrap}
+.card{flex:1;min-width:140px;padding:22px;border-radius:20px;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.purple{background:linear-gradient(135deg,var(--main),var(--main2))}
+.orange{background:linear-gradient(135deg,#F97316,#FBBF24)}
+.green{background:linear-gradient(135deg,#059669,#22C55E)}
+.card h3{font-size:32px}
+.progress-box{background:#fff;padding:22px;border-radius:18px;margin:20px 0}
+.progress-bar{height:13px;background:#E5E7EB;border-radius:20px;overflow:hidden;margin-top:12px}
+#progressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--main),var(--main2));transition:0.5s}
+.add-box{background:#fff;padding:18px;border-radius:18px;display:flex;gap:10px;flex-wrap:wrap}
+.add-box input,.add-box select{padding:12px;border:1.5px solid #E5E7EB;border-radius:12px;outline:none;flex:1}
+#addBtn{background:var(--main);color:#fff;border:none;padding:12px 24px;border-radius:12px;cursor:pointer;font-weight:600}
+.controls{display:flex;gap:10px;margin:18px 0}
+.controls input,.controls select{flex:1;padding:12px;border:none;border-radius:12px;outline:none}
+#taskList,#completedList,#priorityList{list-style:none;display:flex;flex-direction:column;gap:12px}
+.task{background:#fff;padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid var(--main)}
+.task.done{opacity:0.6;text-decoration:line-through}
+.badge{font-size:12px;padding:5px 11px;border-radius:20px;background:var(--bg);color:var(--main);font-weight:600}
+.btn{border:none;padding:8px 13px;border-radius:9px;cursor:pointer;margin-left:5px}
+.complete{background:#22C55E;color:#fff}.del{background:#FEE2E2;color:#EF4444}
+#calendarBox{background:#fff;padding:20px;border-radius:18px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cal-day{padding:16px;text-align:center;border-radius:13px;background:#F3F4F6;font-weight:500}
+.cal-day.has-task{background:var(--main);color:#fff;font-weight:700}
+body.dark{background:#0F172A;color:#fff}
+body.dark .sidebar,body.dark .task,body.dark .progress-box,body.dark .add-box,body.dark #calendarBox{background:#1E293B;color:#fff}
+@media(max-width:768px){.app{flex-direction:column}.sidebar{width:100%;border-radius:0}}
