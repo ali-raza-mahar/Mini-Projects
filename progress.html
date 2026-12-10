@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress - TypeMaster</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#F8F7FF;color:#1E1B4B}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;color:#6D28D9;cursor:pointer}.logo span{color:#EC4899}
+nav ul{display:flex;list-style:none;gap:15px;flex-wrap:wrap}
+nav ul li a{text-decoration:none;color:#4B5563;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px}
+nav ul li a.active{background:#6D28D9;color:#fff}
+.btn-nav{background:#6D28D9;color:#fff!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700}
+.container{padding:30px 6% 50px;max-width:1100px;margin:0 auto}
+.hero{text-align:center;margin-bottom:22px}
+.hero h1{font-size:40px;line-height:1.2}.hero h1 span{color:#EC4899}
+.hero p{color:#6B7280;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;padding:18px;border-radius:18px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);border-top:5px solid #6D28D9}
+.stat:nth-child(2){border-color:#EC4899}.stat:nth-child(3){border-color:#10B981}.stat:nth-child(4){border-color:#F59E0B}
+.stat .emoji{font-size:28px}
+.stat .label{font-size:12px;color:#6B7280;font-weight:700;letter-spacing:1px;margin-top:4px}
+.stat .value{font-size:28px;font-weight:800}
+.stat .sub{font-size:12px;color:#10B981;font-weight:700}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.05);margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card .subtitle{font-size:13px;color:#6B7280;margin-bottom:14px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:150px;justify-content:space-between;margin-top:10px}
+.bar-box{flex:1;text-align:center}
+.bar{border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#6D28D9,#EC4899);margin:0 auto;min-height:12px;transition:0.3s}
+.bar.low{background:#EDE9FE}
+.bar-label{font-size:12px;font-weight:700;margin-top:8px;color:#6B7280}
+.bar-val{font-size:12px;font-weight:800}
+.row-prog{margin-bottom:14px}
+.row-prog .top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.row-prog .top span:last-child{color:#6D28D9}
+.pbar{height:12px;background:#EDE9FE;border-radius:10px;overflow:hidden}
+.pbar div{height:100%;border-radius:10px;background:linear-gradient(90deg,#6D28D9,#EC4899)}
+.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.badge{background:#F8F7FF;border:2px dashed #DDD6FE;border-radius:16px;padding:14px;text-align:center}
+.badge.unlocked{background:#FFFBEB;border:2px solid #FDE68A;border-style:solid}
+.badge .b-emoji{font-size:30px}
+.badge b{display:block;font-size:13px;margin:5px 0 2px}
+.badge span{font-size:11px;color:#6B7280}
+.activity{list-style:none}
+.activity li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3F4F6;align-items:center}
+.activity li:last-child{border:none}
+.act-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.activity b{font-size:14px;display:block}
+.activity span{font-size:12px;color:#6B7280}
+.tip{background:linear-gradient(135deg,#6D28D9,#EC4899);color:#fff;border-radius:20px;padding:20px;text-align:center}
+.tip h3{font-size:18px}
+.tip p{font-size:13px;opacity:0.9;margin:8px 0 14px;line-height:1.6}
+.tip button{background:#fff;color:#6D28D9;border:none;padding:11px 22px;border-radius:25px;font-weight:800;cursor:pointer}
+.btn-row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-p{background:linear-gradient(90deg,#6D28D9,#EC4899);color:#fff}
+.btn-w{background:#F3F4F6}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo" onclick="window.location.href='index.html'">Type<span>Master</span></div>
+<ul><li><a href="index.html">Home</a></li><li><a href="learn.html">Learn</a></li><li><a href="practice.html">Practice</a></li><li><a href="test.html">Speed Test</a></li><li><a href="progress.html" class="active">My Progress</a></li></ul>
+<a href="test.html" class="btn-nav">Speed Test</a>
+</nav>
+
+<div class="container">
+<div class="hero">
+<h1>Your <span>Progress</span> 📈</h1>
+<p>See how much you have improved! Keep going, you are doing great.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="emoji">⏰</div><div class="label">TOTAL PRACTICE</div><div class="value" id="totalTime">2h 15m</div><div class="sub">+25 min today</div></div>
+<div class="stat"><div class="emoji">⚡</div><div class="label">BEST SPEED</div><div class="value" id="bestWpm">32 WPM</div><div class="sub">+5 this week</div></div>
+<div class="stat"><div class="emoji">🎯</div><div class="label">ACCURACY</div><div class="value" id="avgAcc">92%</div><div class="sub">Very Good!</div></div>
+<div class="stat"><div class="emoji">📚</div><div class="label">LESSONS DONE</div><div class="value" id="lessonDone">3 / 4</div><div class="sub">1 left!</div></div>
+</div>
+
+<div class="grid">
+<div>
+<div class="card">
+<h3>Weekly Practice 📊</h3>
+<p class="subtitle">Last 7 days - kitni dair practice ki</p>
+<div class="bars">
+<div class="bar-box"><div class="bar" style="height:45px"></div><div class="bar-val">15m</div><div class="bar-label">Mon</div></div>
+<div class="bar-box"><div class="bar" style="height:75px"></div><div class="bar-val">25m</div><div class="bar-label">Tue</div></div>
+<div class="bar-box"><div class="bar low" style="height:20px"></div><div class="bar-val">5m</div><div class="bar-label">Wed</div></div>
+<div class="bar-box"><div class="bar" style="height:90px"></div><div class="bar-val">30m</div><div class="bar-label">Thu</div></div>
+<div class="bar-box"><div class="bar" style="height:60px"></div><div class="bar-val">20m</div><div class="bar-label">Fri</div></div>
+<div class="bar-box"><div class="bar" style="height:120px"></div><div class="bar-val">40m</div><div class="bar-label">Sat</div></div>
+<div class="bar-box"><div class="bar" style="height:100px"></div><div class="bar-val">35m</div><div class="bar-label">Sun</div></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Row Wise Progress ⌨️</h3>
+<p class="subtitle">Kon si row kitni achi aati hai</p>
+<div class="row-prog"><div class="top"><span>🏠 Home Row - ASDF JKL;</span><span>90%</span></div><div class="pbar"><div style="width:90%"></div></div></div>
+<div class="row-prog"><div class="top"><span>⬆️ Top Row - QWERTYUIOP</span><span>70%</span></div><div class="pbar"><div style="width:70%"></div></div></div>
+<div class="row-prog"><div class="top"><span>⬇️ Bottom Row - ZXCV NM,. /</span><span>45%</span></div><div class="pbar"><div style="width:45%"></div></div></div>
+<div class="row-prog"><div class="top"><span>🌟 All Keys Mix</span><span>30%</span></div><div class="pbar"><div style="width:30%"></div></div></div>
+</div>
+
+<div class="card">
+<h3>Recent Activity 🕒</h3>
+<p class="subtitle">Tumne abhi kya kya kiya</p>
+<ul class="activity">
+<li><div class="act-icon" style="background:#D1FAE5">✅</div><div><b>Home Row Practice Complete</b><span>Today - 25 min - 95% Accuracy</span></div></li>
+<li><div class="act-icon" style="background:#DBEAFE">⌨️</div><div><b>Top Row Practice - Lesson 2</b><span>Yesterday - 20 min - 88% Accuracy</span></div></li>
+<li><div class="act-icon" style="background:#FCE7F3">⚡</div><div><b>Speed Test - 32 WPM</b><span>Yesterday - New Best Score!</span></div></li>
+<li><div class="act-icon" style="background:#FEF3C7">🏆</div><div><b>Badge Unlocked - Fast Starter</b><span>2 days ago</span></div></li>
+</ul>
+</div>
+</div>
+
+<div>
+<div class="card">
+<h3>Achievements 🏆</h3>
+<p class="subtitle">Tumhare badges - aur mehnat karo!</p>
+<div class="badge-grid">
+<div class="badge unlocked"><div class="b-emoji">🌟</div><b>First Step</b><span>First practice done</span></div>
+<div class="badge unlocked"><div class="b-emoji">🔥</div><b>3 Day Streak</b><span>3 din lagatar</span></div>
+<div class="badge unlocked"><div class="b-emoji">⚡</div><b>Fast Starter</b><span>30 WPM cross kiya</span></div>
+<div class="badge"><div class="b-emoji">👑</div><b>Typing Queen</b><span>50 WPM par milega</span></div>
+<div class="badge"><div class="b-emoji">💯</div><b>Perfect 100</b><span>100% accuracy par</span></div>
+<div class="badge"><div class="b-emoji">📚</div><b>All Lessons</b><span>4 lessons complete par</span></div>
+</div>
+</div>
+
+<div class="tip">
+<h3>Keep Going! 💪</h3>
+<p>Tumhari Bottom Row abhi weak hai (45%). Aaj 10 minute Bottom Row ki practice karo, tumhara score aur barh jayega.</p>
+<button onclick="window.location.href='practice.html'">Practice Now →</button>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-w" onclick="localStorage.clear();alert('Progress reset ho gaya!')">Reset Progress</button>
+<button class="btn btn-p" onclick="window.location.href='test.html'">Take Speed Test</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// Agar tum chahti ho ye numbers asli practice se aayen, to ye code kaam karega
+let savedScore = localStorage.getItem("typemaster_score");
+if(savedScore){
+  document.getElementById("totalTime").innerText = Math.floor(savedScore/60) + "m Practice";
+}
+</script>
+</body>
+</html>

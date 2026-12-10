@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeMaster - Typing Speed Booster</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#F8F7FF;color:#1E1B4B;min-height:100vh}
+  
+  /* NAVBAR */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6%;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10}
+  .logo{font-size:24px;font-weight:800;color:#6D28D9;cursor:pointer}
+  .logo span{color:#EC4899}
+  nav ul{display:flex;list-style:none;gap:30px}
+  nav ul li a{text-decoration:none;color:#4B5563;font-weight:600;font-size:15px;padding:8px 14px;border-radius:20px;transition:0.3s}
+  nav ul li a:hover{background:#F3F4F6}
+  nav ul li a.active{background:#6D28D9;color:#fff}
+  .btn-nav{background:#6D28D9;color:#fff!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700;transition:0.3s}
+  .btn-nav.clicked{background:#EC4899!important}
+
+  /* HERO */
+  .hero{display:flex;align-items:center;justify-content:space-between;padding:60px 6%;gap:40px;flex-wrap:wrap}
+  .hero-left{flex:1;min-width:300px}
+  .badge{background:#EDE9FE;color:#6D28D9;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700}
+  .hero-left h1{font-size:52px;line-height:1.1;margin:20px 0 15px}
+  .hero-left h1 span{color:#EC4899}
+  .hero-left p{color:#6B7280;font-size:17px;line-height:1.6;margin-bottom:30px}
+  .btn-group{display:flex;gap:15px;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(90deg,#6D28D9,#EC4899);color:#fff;padding:14px 28px;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 25px rgba(109,40,217,0.3);transition:0.3s}
+  .btn-secondary{background:#fff;color:#1E1B4B;padding:14px 28px;border:1.5px solid #E5E7EB;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;transition:0.3s}
+  
+  /* CLICKED BUTTON STYLE - NEW FEATURE */
+  .btn-primary.clicked, .btn-secondary.clicked{
+    background:#10B981!important;
+    color:#fff!important;
+    border-color:#10B981!important;
+    transform:scale(0.97);
+    box-shadow:0 5px 15px rgba(16,185,129,0.4);
+  }
+  .level-card.clicked{
+    border-color:#10B981!important;
+    background:#ECFDF5!important;
+  }
+  
+  /* STATS */
+  .stats{display:flex;gap:20px;margin-top:40px;flex-wrap:wrap}
+  .stat-card{background:#fff;padding:18px 22px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.05);min-width:140px;flex:1;cursor:pointer;transition:0.3s}
+  .stat-card:hover{transform:translateY(-3px)}
+  .stat-card.clicked{background:#EDE9FE;border:2px solid #6D28D9}
+  .stat-card h3{font-size:26px;color:#6D28D9}
+  .stat-card p{font-size:13px;color:#9CA3AF;margin:0}
+
+  /* RIGHT CARD */
+  .hero-right{flex:1;min-width:300px;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,0.08)}
+  .hero-right h3{margin-bottom:15px}
+  .typing-box{background:#F8F7FF;padding:20px;border-radius:14px;font-size:18px;line-height:1.8;color:#6B7280;letter-spacing:0.5px}
+  .typing-box .wrong{color:#EF4444;background:#FEE2E2;border-radius:4px;padding:0 3px}
+  .typing-box .correct{color:#10B981}
+  .mini-progress{margin-top:20px}
+  .progress-bar{background:#EDE9FE;height:10px;border-radius:10px;overflow:hidden}
+  .progress-fill{background:linear-gradient(90deg,#6D28D9,#EC4899);height:100%;width:65%;border-radius:10px;transition:0.3s}
+  .progress-text{display:flex;justify-content:space-between;font-size:13px;color:#6B7280;margin-top:8px}
+
+  /* LEVELS */
+  .section{padding:40px 6%}
+  .section h2{font-size:28px;margin-bottom:20px}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .level-card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,0.05);cursor:pointer;transition:0.3s;border:2px solid transparent}
+  .level-card:hover{transform:translateY(-5px);border-color:#6D28D9}
+  .level-card .icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:15px}
+  .level-card h4{margin-bottom:8px}
+  .level-card p{font-size:14px;color:#6B7280;line-height:1.5}
+  .locked{opacity:0.6}
+  .locked .icon{background:#F3F4F6!important}
+
+  @media(max-width:700px){.hero-left h1{font-size:36px} nav ul{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="selectNav(this)">Type<span>Master</span></div>
+  <ul>
+    <li><a href="#" class="nav-link active" onclick="selectNav(this)">Home</a></li>
+    <li><a href="learn.html" class="nav-link" onclick="selectNav(this)">Learn</a></li>
+    <li><a href="practice.html" class="nav-link" onclick="selectNav(this)">Practice</a></li>
+    <li><a href="test.html" class="nav-link" onclick="selectNav(this)">Speed Test</a></li>
+    <li><a href="progress.html" class="nav-link" onclick="selectNav(this)">My Progress</a></li>
+  </ul>
+  <a href="practice.html" class="btn-nav click-btn" onclick="markClicked(this)">Start Practice →</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <span class="badge">✦ #1 TYPING TRAINER</span>
+    <h1>Double Your <span>Typing Speed.</span></h1>
+    <p>Not just a test, real training. Practice 10 minutes daily, complete levels and go from Beginner to Pro Typer.</p>
+    <div class="btn-group">
+      <button class="btn-primary click-btn" onclick="markClicked(this); goPractice()">Start Practice →</button>
+      <button class="btn-secondary click-btn" onclick="markClicked(this); goTest()">Take Speed Test</button>
+    </div>
+    <div class="stats">
+      <div class="stat-card click-card" onclick="markCard(this)"><h3 id="myWPM">32</h3><p>Your Best WPM</p></div>
+      <div class="stat-card click-card" onclick="markCard(this)"><h3 id="myAcc">92%</h3><p>Accuracy</p></div>
+      <div class="stat-card click-card" onclick="markCard(this)"><h3 id="myStreak">5 🔥</h3><p>Day Streak</p></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <h3>Live Preview - Try It 👇</h3>
+    <div class="typing-box" id="previewText"></div>
+    <input type="text" id="previewInput" placeholder="Type here..." style="width:100%;margin-top:15px;padding:14px;border:1.5px solid #E5E7EB;border-radius:12px;outline:none;font-size:16px">
+    <div class="mini-progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text"><span>Level 2 - Words</span><span id="progressText">65% Complete</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Choose Your Level 🎯</h2>
+  <div class="levels">
+    <div class="level-card click-card" onclick="markCard(this); goPractice()"><div class="icon" style="background:#EDE9FE">⌨️</div><h4>Level 1 - Home Row</h4><p>asdf jkl; - Learn correct finger placement</p></div>
+    <div class="level-card click-card" onclick="markCard(this); goPractice()"><div class="icon" style="background:#FCE7F3">📝</div><h4>Level 2 - Words</h4><p>Short words with increasing speed</p></div>
+    <div class="level-card click-card" onclick="markCard(this); goPractice()"><div class="icon" style="background:#DBEAFE">💬</div><h4>Level 3 - Sentences</h4><p>Type full sentences without looking</p></div>
+    <div class="level-card locked"><div class="icon">🔒</div><h4>Level 4 - Paragraph</h4><p>Unlocks after completing Level 3</p></div>
+  </div>
+</div>
+
+<script>
+  let savedWPM = localStorage.getItem("bestWPM");
+  if(savedWPM){ document.getElementById("myWPM").innerText = savedWPM; }
+
+  function goPractice(){ window.location.href = "practice.html"; }
+  function goTest(){ window.location.href = "test.html"; }
+
+  // NEW FEATURE: Button Click Colour Change
+  function markClicked(btn){
+    // Pehle sab buttons ka colour normal karo
+    document.querySelectorAll('.click-btn').forEach(b => b.classList.remove('clicked'));
+    // Jis par click hua us ka colour green kar do
+    btn.classList.add('clicked');
+  }
+
+  // NEW FEATURE: Card Click Colour Change
+  function markCard(card){
+    document.querySelectorAll('.click-card').forEach(c => c.classList.remove('clicked'));
+    card.classList.add('clicked');
+  }
+
+  // NEW FEATURE: Nav Link Colour Change
+  function selectNav(link){
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+  }
+
+  // Live Preview Logic
+  const text = "hello world practice makes perfect";
+  const previewBox = document.getElementById("previewText");
+  const input = document.getElementById("previewInput");
+  previewBox.innerHTML = text.split("").map(c=><span>${c}</span>).join("");
+
+  input.addEventListener("input", ()=>{
+    let val = input.value;
+    let spans = previewBox.querySelectorAll("span");
+    spans.forEach((s,i)=>{
+      if(i < val.length){
+        s.className = val[i] === text[i] ? "correct" : "wrong";
+      } else { s.className = ""; }
+    });
+    let percent = Math.min(100, Math.round((val.length / text.length)*100));
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressText").innerText = percent + "% Complete";
+  });
+</script>
+
+</body>
+</html>

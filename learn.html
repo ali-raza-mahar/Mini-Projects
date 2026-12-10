@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn - TypeMaster</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#F8F7FF;color:#1E1B4B}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;color:#6D28D9;cursor:pointer}.logo span{color:#EC4899}
+nav ul{display:flex;list-style:none;gap:15px;flex-wrap:wrap}
+nav ul li a{text-decoration:none;color:#4B5563;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px}
+nav ul li a.active{background:#6D28D9;color:#fff}
+.btn-nav{background:#6D28D9;color:#fff!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700}
+.container{padding:30px 6% 60px;max-width:1100px;margin:0 auto}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:40px;line-height:1.2}.hero h1 span{color:#EC4899}
+.hero p{color:#6B7280;margin-top:10px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;padding:20px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:2px solid transparent;cursor:pointer;text-align:center;transition:0.3s}
+.step.active{border-color:#6D28D9;background:#EDE9FE}
+.step .num{width:44px;height:44px;border-radius:50%;background:linear-gradient(90deg,#6D28D9,#EC4899);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 auto 10px}
+.step h3{font-size:16px;margin-bottom:6px}.step p{font-size:13px;color:#6B7280;line-height:1.5}
+.main{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+@media(max-width:850px){.main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+.card h3{font-size:20px}.card .sub{color:#6B7280;font-size:14px;margin:6px 0 18px}
+.hands{display:flex;justify-content:center;gap:10px;margin:10px 0 15px}
+.hand{background:#FFF7ED;border:2px solid #FDE68A;border-radius:20px;padding:14px 10px;text-align:center;flex:1}
+.hand.right{background:#EFF6FF;border-color:#BFDBFE}
+.hand h4{font-size:13px;margin-bottom:10px}
+.fingers{display:flex;justify-content:center;gap:6px}
+.finger{width:42px;height:62px;border-radius:20px 20px 10px 10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;border:3px solid transparent}
+.finger.selected{border-color:#1E1B4B;transform:scale(1.1)}
+.f-pinky{background:#EC4899}.f-ring{background:#8B5CF6}.f-middle{background:#3B82F6}.f-index{background:#10B981}.f-thumb{background:#F59E0B}
+.hand-label{font-size:11px;color:#6B7280;margin-top:8px;line-height:1.4}
+.keyboard{display:flex;flex-direction:column;gap:9px;background:#1E1B4B;padding:16px;border-radius:18px}
+.row{display:flex;gap:8px;justify-content:center}
+.key{flex:1;min-width:38px;height:52px;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:16px;cursor:pointer;transition:0.2s;text-transform:uppercase;box-shadow:0 3px 0 #C7D2FE;line-height:1}
+.key small{font-size:9px;font-weight:700;margin-top:3px;color:#6B7280}
+.key.active{background:#EC4899!important;color:#fff;transform:scale(1.12)}
+.key.active small{color:#fff}
+.key.home{border:3px solid #F59E0B}
+.c-pinky{background:#FCE7F3}.c-ring{background:#EDE9FE}.c-middle{background:#DBEAFE}.c-index{background:#D1FAE5}
+.start-box{margin-top:16px;background:linear-gradient(135deg,#EDE9FE,#FCE7F3);border:2px solid #C4B5FD;padding:18px;border-radius:16px;text-align:center}
+.start-box .big{font-size:20px;font-weight:800;margin-bottom:6px}
+.start-box .small{font-size:14px;color:#4B5563;line-height:1.6}
+.try-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.try-btn{background:#fff;border:2px solid #6D28D9;color:#6D28D9;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px}
+.try-btn.clicked{background:#6D28D9;color:#fff}
+.lesson{padding:16px;border:2px solid #F3F4F6;border-radius:16px;margin-bottom:12px;cursor:pointer;display:flex;gap:14px;align-items:center}
+.lesson.done{border-color:#10B981;background:#ECFDF5}
+.check{width:38px;height:38px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.lesson.done .check{background:#10B981;color:#fff}
+.lesson h4{font-size:15px}.lesson p{font-size:13px;color:#6B7280;margin-top:3px}
+.lesson .arrow{margin-left:auto;font-size:20px}
+.practice-box{background:#F8F7FF;padding:18px;border-radius:14px;font-size:20px;line-height:2;letter-spacing:1px;color:#9CA3AF;margin:15px 0;min-height:70px}
+.practice-box .correct{color:#10B981}.practice-box .wrong{color:#EF4444;background:#FEE2E2;border-radius:4px}
+input{width:100%;padding:14px;border:2px solid #E5E7EB;border-radius:12px;outline:none;font-size:16px}
+input:focus{border-color:#6D28D9}
+.btn-primary{background:linear-gradient(90deg,#6D28D9,#EC4899);color:#fff;padding:14px;border:none;border-radius:12px;font-weight:700;width:100%;margin-top:15px;cursor:pointer;font-size:16px}
+.progress{height:10px;background:#EDE9FE;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:linear-gradient(90deg,#6D28D9,#EC4899);width:0%;transition:0.3s}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo" onclick="window.location.href='index.html'">Type<span>Master</span></div>
+<ul><li><a href="index.html">Home</a></li><li><a href="learn.html" class="active">Learn</a></li><li><a href="practice.html">Practice</a></li><li><a href="test.html">Speed Test</a></li><li><a href="progress.html">My Progress</a></li></ul>
+<a href="practice.html" class="btn-nav">Start Practice</a>
+</nav>
+
+<div class="container">
+<div class="hero">
+<h1>Learn Typing <span>Like A Pro</span></h1>
+<p>Learn step by step. First Home Row, then Top Row, then Bottom Row.</p>
+</div>
+
+<div class="steps">
+<div class="step active" onclick="selectStep(this,1)"><div class="num">1</div><h3>Step 1 - Home Row</h3><p>ASDF JKL; - Put your fingers here first. This is your home.</p></div>
+<div class="step" onclick="selectStep(this,2)"><div class="num">2</div><h3>Step 2 - Top Row</h3><p>QWER UIOP - Reach up from Home Row, then come back.</p></div>
+<div class="step" onclick="selectStep(this,3)"><div class="num">3</div><h3>Step 3 - Bottom Row</h3><p>ZXCV M,./ - Reach down from Home Row, then come back.</p></div>
+</div>
+
+<div class="main">
+<div class="card">
+<h3>Your Hands - Colour Guide</h3>
+<p class="sub">Pink = Pinky, Purple = Ring, Blue = Middle, Green = Index. Same colour on keyboard = same finger!</p>
+<div class="hands">
+<div class="hand"><h4>LEFT HAND</h4><div class="fingers">
+<div class="finger f-pinky" onclick="showFinger('pinky',this)">A</div>
+<div class="finger f-ring" onclick="showFinger('ring',this)">S</div>
+<div class="finger f-middle" onclick="showFinger('middle',this)">D</div>
+<div class="finger f-index" onclick="showFinger('index',this)">F</div>
+<div class="finger f-thumb" style="height:38px">_</div>
+</div><div class="hand-label"><b>Pinky-A</b> | <b>Ring-S</b> | <b>Middle-D</b> | <b>Index-F</b></div></div>
+<div class="hand right"><h4>RIGHT HAND</h4><div class="fingers">
+<div class="finger f-thumb" style="height:38px">_</div>
+<div class="finger f-index" onclick="showFinger('index',this)">J</div>
+<div class="finger f-middle" onclick="showFinger('middle',this)">K</div>
+<div class="finger f-ring" onclick="showFinger('ring',this)">L</div>
+<div class="finger f-pinky" onclick="showFinger('pinky',this)">;</div>
+</div><div class="hand-label"><b>Index-J</b> | <b>Middle-K</b> | <b>Ring-L</b> | <b>Pinky-;</b></div></div>
+</div>
+
+<h3>Click Any Key Below</h3>
+<p class="sub">Yellow border = Home Row. Every key shows its finger name on it.</p>
+
+<div class="keyboard">
+<div class="row">
+<div class="key c-pinky" data-key="q" onclick="clickKey(this,'q','Left Pinky')">Q<small>PINKY</small></div>
+<div class="key c-ring" data-key="w" onclick="clickKey(this,'w','Left Ring')">W<small>RING</small></div>
+<div class="key c-middle" data-key="e" onclick="clickKey(this,'e','Left Middle')">E<small>MIDDLE</small></div>
+<div class="key c-index" data-key="r" onclick="clickKey(this,'r','Left Index')">R<small>INDEX</small></div>
+<div class="key c-index" data-key="t" onclick="clickKey(this,'t','Left Index')">T<small>INDEX</small></div>
+<div class="key c-index" data-key="y" onclick="clickKey(this,'y','Right Index')">Y<small>INDEX</small></div>
+<div class="key c-index" data-key="u" onclick="clickKey(this,'u','Right Index')">U<small>INDEX</small></div>
+<div class="key c-middle" data-key="i" onclick="clickKey(this,'i','Right Middle')">I<small>MIDDLE</small></div>
+<div class="key c-ring" data-key="o" onclick="clickKey(this,'o','Right Ring')">O<small>RING</small></div>
+<div class="key c-pinky" data-key="p" onclick="clickKey(this,'p','Right Pinky')">P<small>PINKY</small></div>
+</div>
+<div class="row">
+<div class="key c-pinky home" data-key="a" onclick="clickKey(this,'a','Left Pinky')">A<small>PINKY</small></div>
+<div class="key c-ring home" data-key="s" onclick="clickKey(this,'s','Left Ring')">S<small>RING</small></div>
+<div class="key c-middle home" data-key="d" onclick="clickKey(this,'d','Left Middle')">D<small>MIDDLE</small></div>
+<div class="key c-index home" data-key="f" onclick="clickKey(this,'f','Left Index')">F<small>INDEX</small></div>
+<div class="key c-index" data-key="g" onclick="clickKey(this,'g','Left Index')">G<small>INDEX</small></div>
+<div class="key c-index" data-key="h" onclick="clickKey(this,'h','Right Index')">H<small>INDEX</small></div>
+<div class="key c-index home" data-key="j" onclick="clickKey(this,'j','Right Index')">J<small>INDEX</small></div>
+<div class="key c-middle home" data-key="k" onclick="clickKey(this,'k','Right Middle')">K<small>MIDDLE</small></div>
+<div class="key c-ring home" data-key="l" onclick="clickKey(this,'l','Right Ring')">L<small>RING</small></div>
+<div class="key c-pinky home" data-key=";" onclick="clickKey(this,';','Right Pinky')">;<small>PINKY</small></div>
+</div>
+<div class="row">
+<div class="key c-pinky" data-key="z" onclick="clickKey(this,'z','Left Pinky')">Z<small>PINKY</small></div>
+<div class="key c-ring" data-key="x" onclick="clickKey(this,'x','Left Ring')">X<small>RING</small></div>
+<div class="key c-middle" data-key="c" onclick="clickKey(this,'c','Left Middle')">C<small>MIDDLE</small></div>
+<div class="key c-index" data-key="v" onclick="clickKey(this,'v','Left Index')">V<small>INDEX</small></div>
+<div class="key c-index" data-key="b" onclick="clickKey(this,'b','Left Index')">B<small>INDEX</small></div>
+<div class="key c-index" data-key="n" onclick="clickKey(this,'n','Right Index')">N<small>INDEX</small></div>
+<div class="key c-index" data-key="m" onclick="clickKey(this,'m','Right Index')">M<small>INDEX</small></div>
+<div class="key c-ring" data-key="," onclick="clickKey(this,',','Right Middle')">,<small>MIDDLE</small></div>
+<div class="key c-middle" data-key="." onclick="clickKey(this,'.','Right Ring')">.<small>RING</small></div>
+<div class="key c-pinky" data-key="/" onclick="clickKey(this,'/','Right Pinky')">/<small>PINKY</small></div>
+</div>
+</div>
+
+<div class="start-box" id="startBox">
+<div class="big" id="startTitle">Start Here: Put fingers on ASDF / JKL;</div>
+<div class="small" id="startText">Your fingers always rest on Home Row. Click any key above, or try buttons below.</div>
+<div class="try-btns">
+<button class="try-btn" onclick="tryKey('a','Left Pinky',this)">Try A</button>
+<button class="try-btn" onclick="tryKey('s','Left Ring',this)">Try S</button>
+<button class="try-btn" onclick="tryKey('d','Left Middle',this)">Try D</button>
+<button class="try-btn" onclick="tryKey('f','Left Index',this)">Try F</button>
+<button class="try-btn" onclick="tryKey('j','Right Index',this)">Try J</button>
+<button class="try-btn" onclick="tryKey('q','Left Pinky',this)">Try Q</button>
+<button class="try-btn" onclick="tryKey('z','Left Pinky',this)">Try Z</button>
+</div>
+</div>
+</div>
+
+<div>
+<div class="card">
+<h3>3 Easy Lessons</h3><p class="sub">Complete one by one. Click to mark done.</p>
+<div class="lesson" onclick="completeLesson(this)"><div class="check">1</div><div><h4>Lesson 1 - Home Row</h4><p>asdf jkl; - Finger placement</p></div><div class="arrow">→</div></div>
+<div class="lesson" onclick="completeLesson(this)"><div class="check">2</div><div><h4>Lesson 2 - Top Row</h4><p>qwer uiop - Reach up</p></div><div class="arrow">→</div></div>
+<div class="lesson" onclick="completeLesson(this)"><div class="check">3</div><div><h4>Lesson 3 - Bottom Row</h4><p>zxcv m,./ - Reach down</p></div><div class="arrow">→</div></div>
+<div style="text-align:center;font-size:13px;color:#6B7280" id="lessonCount">0 / 3 Lessons Completed</div>
+<div class="progress"><div id="lessonBar"></div></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>Quick Try - Type This</h3>
+<p class="sub">Type without looking at keyboard</p>
+<div class="practice-box" id="practiceText"></div>
+<input type="text" id="practiceInput" placeholder="Type here... asdf jkl;">
+<div class="progress"><div id="typeBar"></div></div>
+<div id="resultText" style="display:none;text-align:center;margin-top:12px;font-weight:800;color:#10B981">Perfect! Now go to Practice Page</div>
+<button class="btn-primary" onclick="window.location.href='practice.html'">Go to Practice Page</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function selectStep(el,n){
+document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+el.classList.add('active');
+if(n===1) document.getElementById('startText').innerHTML="<b>Step 1 - Home Row:</b> ASDF with left hand, JKL; with right hand. Fingers always rest here.";
+if(n===2) document.getElementById('startText').innerHTML="<b>Step 2 - Top Row:</b> QWER with left hand, UIOP with right hand. Reach up, then come back to Home Row.";
+if(n===3) document.getElementById('startText').innerHTML="<b>Step 3 - Bottom Row:</b> ZXCV with left hand, M,./ with right hand. Reach down, then come back to Home Row.";
+}
+function completeLesson(el){
+el.classList.toggle('done');
+let done=document.querySelectorAll('.lesson.done').length;
+document.getElementById('lessonCount').innerText=done+" / 3 Lessons Completed";
+document.getElementById('lessonBar').style.width=(done/3*100)+"%";
+}
+function clickKey(el,key,finger){
+document.querySelectorAll('.key').forEach(e=>e.classList.remove('active'));
+el.classList.add('active');
+document.getElementById('startTitle').innerText='You clicked "'+key.toUpperCase()+'"';
+document.getElementById('startText').innerHTML='Use your <b>'+finger+' Finger</b> for this key. Try another key.';
+}
+function tryKey(key,finger,btn){
+document.querySelectorAll('.try-btn').forEach(b=>b.classList.remove('clicked'));
+btn.classList.add('clicked');
+document.querySelectorAll('.key').forEach(e=>{e.classList.remove('active'); if(e.dataset.key===key) e.classList.add('active');});
+document.getElementById('startTitle').innerText='Try: "'+key.toUpperCase()+'" - '+finger+' Finger';
+document.getElementById('startText').innerHTML='Good! <b>'+key.toUpperCase()+'</b> is pressed with <b>'+finger+'</b> finger. Try next button.';
+}
+function showFinger(f,el){
+document.querySelectorAll('.finger').forEach(x=>x.classList.remove('selected'));
+el.classList.add('selected');
+let map={pinky:"<b>Pinky Finger</b> controls: <b>A, Q, Z, ;, P, /</b>",ring:"<b>Ring Finger</b> controls: <b>S, W, X, L, O, ,</b>",middle:"<b>Middle Finger</b> controls: <b>D, E, C, K, I, .</b>",index:"<b>Index Finger</b> controls: <b>F, G, R, T, V, B, H, J, Y, U, N, M</b>"};
+document.getElementById('startTitle').innerText=f.toUpperCase()+" Finger";
+document.getElementById('startText').innerHTML=map[f]+". Same colour keys on keyboard.";
+let color={pinky:'c-pinky',ring:'c-ring',middle:'c-middle',index:'c-index'}[f];
+document.querySelectorAll('.key').forEach(k=>{k.classList.remove('active'); if(k.classList.contains(color)) k.classList.add('active')});
+}
+const text="asdf jkl; asdf jkl; fdsa lkfj";
+const box=document.getElementById('practiceText');
+const input=document.getElementById('practiceInput');
+box.innerHTML=text.split("").map(c=>"<span>"+c+"</span>").join("");
+input.addEventListener("input",()=>{
+let val=input.value; let spans=box.querySelectorAll("span"); let ok=true;
+spans.forEach((s,i)=>{
+if(i<val.length){ if(val[i]===text[i]) s.className="correct"; else {s.className="wrong"; ok=false;} } else {s.className=""; ok=false;}
+});
+document.getElementById('typeBar').style.width=Math.min(100,val.length/text.length*100)+"%";
+if(val.length===text.length && ok) document.getElementById('resultText').style.display='block';
+});
+</script>
+</body>
+</html>

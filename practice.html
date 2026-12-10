@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice - TypeMaster</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#F8F7FF;color:#1E1B4B}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;color:#6D28D9;cursor:pointer}.logo span{color:#EC4899}
+nav ul{display:flex;list-style:none;gap:15px;flex-wrap:wrap}
+nav ul li a{text-decoration:none;color:#4B5563;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px}
+nav ul li a.active{background:#6D28D9;color:#fff}
+.btn-nav{background:#6D28D9;color:#fff!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700}
+.container{padding:30px 6% 50px;max-width:1100px;margin:0 auto}
+.hero{text-align:center;margin-bottom:22px}
+.hero h1{font-size:40px;line-height:1.2}.hero h1 span{color:#EC4899}
+.hero p{color:#6B7280;margin-top:8px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;padding:16px;border-radius:18px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);border-top:5px solid #6D28D9}
+.stat:nth-child(2){border-color:#EC4899}.stat:nth-child(3){border-color:#10B981}.stat:nth-child(4){border-color:#F59E0B}
+.stat .label{font-size:12px;color:#6B7280;font-weight:700;letter-spacing:1px}
+.stat .value{font-size:28px;font-weight:800;margin-top:4px}
+.modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.mode{background:#fff;border:2px solid #E5E7EB;padding:10px 20px;border-radius:25px;font-weight:700;cursor:pointer;font-size:14px}
+.mode.active{background:#6D28D9;color:#fff;border-color:#6D28D9}
+.main-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+.target-area{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+@media(max-width:800px){.target-area{grid-template-columns:1fr}}
+.target-box{background:linear-gradient(135deg,#6D28D9,#EC4899);border-radius:20px;padding:22px;text-align:center;color:#fff}
+.target-box .small{font-size:13px;opacity:0.9;font-weight:700;letter-spacing:1px}
+.target-box .big-letter{font-size:90px;font-weight:900;line-height:1;margin:8px 0}
+.target-box .key-name{font-size:15px;font-weight:700}
+.target-box .next{margin-top:10px;font-size:13px;background:rgba(255,255,255,0.25);display:inline-block;padding:6px 14px;border-radius:20px}
+.finger-box{background:#F8F7FF;border:2px dashed #C4B5FD;border-radius:20px;padding:18px;text-align:center}
+.finger-box .finger-emoji{font-size:52px}
+.finger-box h3{font-size:20px;margin:6px 0}
+.finger-box p{font-size:14px;color:#6B7280;line-height:1.6}
+.finger-box p b{color:#6D28D9}
+.fingers-mini{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.mini-f{width:36px;height:50px;border-radius:14px 14px 8px 8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;opacity:0.35}
+.mini-f.on{opacity:1;transform:scale(1.15);box-shadow:0 5px 15px rgba(0,0,0,0.2)}
+.f-pinky{background:#EC4899}.f-ring{background:#8B5CF6}.f-middle{background:#3B82F6}.f-index{background:#10B981}
+.progress-wrap{margin:18px 0 6px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6B7280}
+.progress{height:12px;background:#EDE9FE;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#6D28D9,#EC4899);width:0%;transition:0.3s}
+.msg{margin-top:14px;text-align:center;font-weight:800;font-size:16px;min-height:24px}
+.msg.good{color:#10B981}.msg.bad{color:#EF4444}
+.keyboard{display:flex;flex-direction:column;gap:9px;background:#1E1B4B;padding:16px;border-radius:18px;margin-top:16px}
+.row{display:flex;gap:8px;justify-content:center}
+.key{flex:1;min-width:38px;height:56px;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:16px;cursor:pointer;line-height:1;transition:0.2s;box-shadow:0 3px 0 #C7D2FE;text-transform:uppercase}
+.key small{font-size:8px;margin-top:3px;color:#6B7280}
+.key.target{background:#EC4899!important;color:#fff;transform:scale(1.15);box-shadow:0 0 0 3px #fff,0 0 20px #EC4899;animation:pulse 0.8s infinite}
+.key.target small{color:#fff}
+.key.correct{animation:correctPop 0.4s}
+@keyframes pulse{0%,100%{transform:scale(1.15)}50%{transform:scale(1.25)}}
+@keyframes correctPop{0%{transform:scale(1.2);background:#10B981!important}100%{transform:scale(1)}}
+.c-pinky{background:#FCE7F3}.c-ring{background:#EDE9FE}.c-middle{background:#DBEAFE}.c-index{background:#D1FAE5}
+.hint{text-align:center;font-size:13px;color:#6B7280;margin-top:12px}
+.btn-row{display:flex;gap:12px;margin-top:18px}
+.btn{flex:1;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-reset{background:#F3F4F6;color:#1E1B4B}
+.btn-test{background:linear-gradient(90deg,#6D28D9,#EC4899);color:#fff}
+.lesson-note{text-align:center;background:#FFFBEB;border:1px solid #FDE68A;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;color:#92400E;margin-bottom:16px}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo" onclick="window.location.href='index.html'">Type<span>Master</span></div>
+<ul><li><a href="index.html">Home</a></li><li><a href="learn.html">Learn</a></li><li><a href="practice.html" class="active">Practice</a></li><li><a href="test.html">Speed Test</a></li><li><a href="progress.html">My Progress</a></li></ul>
+<a href="test.html" class="btn-nav">Speed Test</a>
+</nav>
+
+<div class="container">
+<div class="hero">
+<h1>Practice <span>Like A Pro</span></h1>
+<p>Look at the glowing key, press it on your real keyboard. Next key will glow automatically.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="label">SCORE</div><div class="value" id="scoreVal">0</div></div>
+<div class="stat"><div class="label">STREAK</div><div class="value" id="streakVal">0</div></div>
+<div class="stat"><div class="label">ACCURACY</div><div class="value" id="accVal">100%</div></div>
+<div class="stat"><div class="label">LEVEL</div><div class="value" id="levelVal">1</div></div>
+</div>
+
+<div class="lesson-note" id="lessonNote">Lesson 1 of 4 - Home Row: A S D F J K L ; &nbsp; | &nbsp; 20 sahi karo, phir agli lesson apne aap khul jayegi</div>
+
+<div class="modes">
+<button class="mode active" id="btn-home" onclick="setMode('home',this)">Lesson 1 - Home Row</button>
+<button class="mode" id="btn-top" onclick="setMode('top',this)">Lesson 2 - Top Row</button>
+<button class="mode" id="btn-bottom" onclick="setMode('bottom',this)">Lesson 3 - Bottom Row</button>
+<button class="mode" id="btn-all" onclick="setMode('all',this)">Lesson 4 - All Keys</button>
+</div>
+
+<div class="main-card">
+<div class="target-area">
+<div class="target-box">
+<div class="small">PRESS THIS KEY</div>
+<div class="big-letter" id="bigLetter">A</div>
+<div class="key-name" id="keyName">Left Pinky Finger</div>
+<div class="next">Next: <span id="nextLetter">S</span> | Progress: <span id="countText">0 / 20</span></div>
+</div>
+<div class="finger-box">
+<div class="finger-emoji" id="fingerEmoji">🤙</div>
+<h3 id="fingerTitle">Left Pinky Finger</h3>
+<p id="fingerDesc">Use your <b>Left Pinky</b> to press <b>A</b>.<br>Your other fingers stay on Home Row.</p>
+<div class="fingers-mini" id="miniFingers"></div>
+<p style="font-size:12px;margin-top:8px">Pink = Pinky | Purple = Ring | Blue = Middle | Green = Index</p>
+</div>
+</div>
+
+<div class="progress-wrap"><span id="progLabel">Lesson 1 - Home Row</span><span id="progPercent">0%</span></div>
+<div class="progress"><div id="progBar"></div></div>
+<div class="msg good" id="msg">Ready? Press A on your keyboard!</div>
+
+<div class="keyboard" id="keyboard">
+<div class="row">
+<div class="key c-pinky" data-key="q">Q<small>LEFT PINKY</small></div>
+<div class="key c-ring" data-key="w">W<small>LEFT RING</small></div>
+<div class="key c-middle" data-key="e">E<small>LEFT MID</small></div>
+<div class="key c-index" data-key="r">R<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="t">T<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="y">Y<small>RIGHT INDEX</small></div>
+<div class="key c-index" data-key="u">U<small>RIGHT INDEX</small></div>
+<div class="key c-middle" data-key="i">I<small>RIGHT MID</small></div>
+<div class="key c-ring" data-key="o">O<small>RIGHT RING</small></div>
+<div class="key c-pinky" data-key="p">P<small>RIGHT PINKY</small></div>
+</div>
+<div class="row">
+<div class="key c-pinky" data-key="a">A<small>LEFT PINKY</small></div>
+<div class="key c-ring" data-key="s">S<small>LEFT RING</small></div>
+<div class="key c-middle" data-key="d">D<small>LEFT MID</small></div>
+<div class="key c-index" data-key="f">F<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="g">G<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="h">H<small>RIGHT INDEX</small></div>
+<div class="key c-index" data-key="j">J<small>RIGHT INDEX</small></div>
+<div class="key c-middle" data-key="k">K<small>RIGHT MID</small></div>
+<div class="key c-ring" data-key="l">L<small>RIGHT RING</small></div>
+<div class="key c-pinky" data-key=";">;<small>RIGHT PINKY</small></div>
+</div>
+<div class="row">
+<div class="key c-pinky" data-key="z">Z<small>LEFT PINKY</small></div>
+<div class="key c-ring" data-key="x">X<small>LEFT RING</small></div>
+<div class="key c-middle" data-key="c">C<small>LEFT MID</small></div>
+<div class="key c-index" data-key="v">V<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="b">B<small>LEFT INDEX</small></div>
+<div class="key c-index" data-key="n">N<small>RIGHT INDEX</small></div>
+<div class="key c-index" data-key="m">M<small>RIGHT INDEX</small></div>
+<div class="key c-ring" data-key=",">,<small>RIGHT MID</small></div>
+<div class="key c-middle" data-key=".">.<small>RIGHT RING</small></div>
+<div class="key c-pinky" data-key="/">/<small>RIGHT PINKY</small></div>
+</div>
+</div>
+<p class="hint">Tip: Do not look at your hands. Look at the screen and glowing key only.</p>
+<div class="btn-row">
+<button class="btn btn-reset" onclick="resetGame()">Restart Practice</button>
+<button class="btn btn-test" onclick="window.location.href='test.html'">Go to Speed Test</button>
+</div>
+</div>
+</div>
+
+<script>
+const fingerData={
+q:{finger:"Left Pinky",emoji:"🤙",hand:"Left",type:"pinky"},w:{finger:"Left Ring",emoji:"✌️",hand:"Left",type:"ring"},e:{finger:"Left Middle",emoji:"☝️",hand:"Left",type:"middle"},r:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},t:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},y:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},u:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},i:{finger:"Right Middle",emoji:"☝️",hand:"Right",type:"middle"},o:{finger:"Right Ring",emoji:"✌️",hand:"Right",type:"ring"},p:{finger:"Right Pinky",emoji:"🤙",hand:"Right",type:"pinky"},
+a:{finger:"Left Pinky",emoji:"🤙",hand:"Left",type:"pinky"},s:{finger:"Left Ring",emoji:"✌️",hand:"Left",type:"ring"},d:{finger:"Left Middle",emoji:"☝️",hand:"Left",type:"middle"},f:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},g:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},h:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},j:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},k:{finger:"Right Middle",emoji:"☝️",hand:"Right",type:"middle"},l:{finger:"Right Ring",emoji:"✌️",hand:"Right",type:"ring"},";":{finger:"Right Pinky",emoji:"🤙",hand:"Right",type:"pinky"},
+z:{finger:"Left Pinky",emoji:"🤙",hand:"Left",type:"pinky"},x:{finger:"Left Ring",emoji:"✌️",hand:"Left",type:"ring"},c:{finger:"Left Middle",emoji:"☝️",hand:"Left",type:"middle"},v:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},b:{finger:"Left Index",emoji:"👉",hand:"Left",type:"index"},n:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},m:{finger:"Right Index",emoji:"👉",hand:"Right",type:"index"},",":{finger:"Right Middle",emoji:"☝️",hand:"Right",type:"middle"},".":{finger:"Right Ring",emoji:"✌️",hand:"Right",type:"ring"},"/":{finger:"Right Pinky",emoji:"🤙",hand:"Right",type:"pinky"}
+};
+const lessons=[
+{key:"home",name:"Home Row",keys:["a","s","d","f","g","h","j","k","l",";"],label:"Lesson 1 - Home Row",note:"Lesson 1 of 4 - Home Row: A S D F G H J K L ;"},
+{key:"top",name:"Top Row",keys:["q","w","e","r","t","y","u","i","o","p"],label:"Lesson 2 - Top Row",note:"Lesson 2 of 4 - Top Row: Q W E R T Y U I O P"},
+{key:"bottom",name:"Bottom Row",keys:["z","x","c","v","b","n","m",",",".","/"],label:"Lesson 3 - Bottom Row",note:"Lesson 3 of 4 - Bottom Row: Z X C V B N M , . /"},
+{key:"all",name:"All Keys",keys:["a","s","d","f","g","h","j","k","l",";","q","w","e","r","t","y","u","i","o","p","z","x","c","v","b","n","m",",",".","/"],label:"Lesson 4 - All Keys",note:"Lesson 4 of 4 - All Keys: Sari keys mix ho kar aayengi - Final Practice!"}
+];
+const modes={home:lessons[0].keys,top:lessons[1].keys,bottom:lessons[2].keys,all:lessons[3].keys};
+let currentMode="home",lessonIndex=0,queue=[],current="",next="",score=0,streak=0,correct=0,total=0,level=1,lessonCorrect=0;
+const LESSON_GOAL=20;
+function shuffle(arr){return arr.sort(()=>Math.random()-0.5)}
+function buildMini(hand,type){
+let order=hand==="Left"?["pinky","ring","middle","index"]:["index","middle","ring","pinky"];
+let labels={pinky:"P",ring:"R",middle:"M",index:"I"};
+let cls={pinky:"f-pinky",ring:"f-ring",middle:"f-middle",index:"f-index"};
+return order.map(t=>`<div class="mini-f ${cls[t]} ${t===type?'on':''}">${labels[t]}</div>`).join("");
+}
+function updateLessonUI(){
+let lesson=lessons[lessonIndex];
+document.getElementById("progLabel").innerText=lesson.label;
+document.getElementById("lessonNote").innerText=lesson.note+"  |  20 sahi karo, phir agli lesson apne aap khul jayegi";
+document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
+let btn=document.getElementById("btn-"+lesson.key);
+if(btn) btn.classList.add("active");
+}
+function nextKey(){
+if(queue.length===0) queue=shuffle([...modes[currentMode]]);
+current=queue.shift();
+if(queue.length===0) queue=shuffle([...modes[currentMode]]);
+next=queue[0];
+let info=fingerData[current];
+document.getElementById("bigLetter").innerText=current.toUpperCase();
+document.getElementById("keyName").innerText=info.finger+" Finger";
+document.getElementById("nextLetter").innerText=next.toUpperCase();
+document.getElementById("fingerEmoji").innerText=info.emoji;
+document.getElementById("fingerTitle").innerText=info.finger+" Finger";
+document.getElementById("fingerDesc").innerHTML=`Use your <b>${info.finger}</b> to press <b>${current.toUpperCase()}</b>.<br>Your other fingers stay on Home Row.`;
+document.getElementById("miniFingers").innerHTML=buildMini(info.hand,info.type);
+document.querySelectorAll(".key").forEach(k=>{k.classList.remove("target");if(k.dataset.key===current) k.classList.add("target")});
+document.getElementById("countText").innerText=lessonCorrect+" / "+LESSON_GOAL;
+document.getElementById("progBar").style.width=(lessonCorrect/LESSON_GOAL*100)+"%";
+document.getElementById("progPercent").innerText=Math.round(lessonCorrect/LESSON_GOAL*100)+"%";
+}
+function setMode(m,btn){
+lessonIndex=lessons.findIndex(l=>l.key===m);
+currentMode=m;lessonCorrect=0;
+document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+updateLessonUI();queue=[];nextKey();
+}
+function goToNextLesson(){
+if(lessonIndex<lessons.length-1){
+lessonIndex++;currentMode=lessons[lessonIndex].key;lessonCorrect=0;queue=[];
+updateLessonUI();
+document.getElementById("msg").innerText="Lesson Complete! Ab "+lessons[lessonIndex].label+" start ho gayi!";
+document.getElementById("msg").className="msg good";
+nextKey();
+} else {
+document.getElementById("msg").innerText="Mubarak ho! Sari 4 lessons complete! Ab tum sari keys janti ho!";
+document.getElementById("msg").className="msg good";
+lessonCorrect=0;queue=[];nextKey();
+}
+}
+function resetGame(){score=0;streak=0;correct=0;total=0;level=1;lessonCorrect=0;queue=[];updateStats();document.getElementById("msg").innerText="Ready? Press the glowing key!";document.getElementById("msg").className="msg good";nextKey();}
+function updateStats(){
+document.getElementById("scoreVal").innerText=score;
+document.getElementById("streakVal").innerText=streak;
+document.getElementById("accVal").innerText=(total===0?100:Math.round(correct/total*100))+"%";
+document.getElementById("levelVal").innerText=level;
+}
+document.addEventListener("keydown",(e)=>{
+let k=e.key.toLowerCase();
+if(!fingerData[k]) return;
+total++;
+if(k===current){
+score+=10;streak++;correct++;lessonCorrect++;
+let el=document.querySelector(`.key[data-key="${k}"]`); if(el){el.classList.add("correct"); setTimeout(()=>el.classList.remove("correct"),400)}
+document.getElementById("msg").innerText="Correct! +10 points. Next key!";
+document.getElementById("msg").className="msg good";
+if(lessonCorrect>=LESSON_GOAL){updateStats();goToNextLesson();return;}
+if(correct%20===0){level++;}
+} else {
+streak=0;
+document.getElementById("msg").innerText="Wrong! You pressed "+k.toUpperCase()+". Press "+current.toUpperCase()+" with "+fingerData[current].finger+" Finger";
+document.getElementById("msg").className="msg bad";
+}
+updateStats(); if(k===current) nextKey();
+});
+document.querySelectorAll(".key").forEach(k=>{k.addEventListener("click",()=>{let ev=new KeyboardEvent("keydown",{key:k.dataset.key});document.dispatchEvent(ev);})});
+updateLessonUI();
+nextKey();
+</script>
+</body>
+</html>

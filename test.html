@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Test - TypeMaster</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:hsla(272, 85%, 50%, 0.932);color:#1E1B4B}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,0.05);position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;color:#0E7490;cursor:pointer}.logo span{color:#F97316}
+nav ul{display:flex;list-style:none;gap:15px;flex-wrap:wrap}
+nav ul li a{text-decoration:none;color:#475569;font-weight:600;font-size:14px;padding:8px 14px;border-radius:20px}
+nav ul li a.active{background:#0E7490;color:#fff}
+.btn-nav{background:#F97316;color:#fff!important;padding:10px 20px;border-radius:25px;text-decoration:none;font-weight:700}
+.container{padding:30px 6% 50px;max-width:1100px;margin:0 auto}
+.hero{text-align:center;margin-bottom:22px}
+.hero h1{font-size:40px;line-height:1.2;color:#0F766E}.hero h1 span{color:#F97316}
+.hero p{color:#B45309;margin-top:8px;font-size:16px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;padding:16px;border-radius:18px;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.05);border-top:5px solid #0E7490}
+.stat:nth-child(2){border-color:#F97316}.stat:nth-child(3){border-color:#16A34A}.stat:nth-child(4){border-color:#DC2626}
+.stat .label{font-size:12px;color:#64748B;font-weight:700;letter-spacing:1px}
+.stat .value{font-size:28px;font-weight:800;margin-top:4px;color:#0E7490}
+.stat:nth-child(2) .value{color:#F97316}.stat:nth-child(3) .value{color:#16A34A}.stat:nth-child(4) .value{color:#DC2626}
+.stat .sub{font-size:12px;color:#94A3B8}
+.modes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.mode{background:#fff;border:2px solid #FED7AA;padding:10px 22px;border-radius:25px;font-weight:700;cursor:pointer;font-size:14px;color:#9A3412}
+.mode.active{background:#0E7490;color:#fff;border-color:#0E7490}
+.main-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+.level-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.level-btn{background:#FFF7ED;border:2px solid #FDE68A;padding:9px 18px;border-radius:20px;font-weight:700;cursor:pointer;font-size:13px;color:#92400E}
+.level-btn.active{background:#F97316;color:#fff;border-color:#F97316}
+.text-box{background:#FFFBEB;border:2px dashed #F59E0B;border-radius:18px;padding:22px;font-size:22px;line-height:1.9;letter-spacing:0.5px;min-height:120px;word-spacing:4px;color:#1E3A8A}
+.text-box span{padding:2px 1px;border-radius:4px}
+.text-box span.correct{color:#15803D;background:#DCFCE7}
+.text-box span.wrong{color:#DC2626;background:#FEE2E2}
+.text-box span.current{background:#FDE047;color:#1E1B4B}
+.text-box span.pending{color:#94A3B8}
+.input-box{width:100%;margin-top:16px;padding:16px;border:2px solid #FED7AA;border-radius:14px;font-size:18px;outline:none;color:#0F766E}
+.input-box:focus{border-color:#0E7490}
+.input-box::placeholder{color:#F59E0B}
+.progress-wrap{margin:18px 0 6px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#0E7490}
+.progress{height:12px;background:#FEF3C7;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#0E7490,#F97316);width:0%;transition:0.3s}
+.msg{text-align:center;font-weight:800;font-size:15px;min-height:24px;margin-top:12px;color:#0F766E}
+.msg.good{color:#15803D}.msg.bad{color:#DC2626}
+.btn-row{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;padding:14px;border:none;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px;min-width:140px}
+.btn-start{background:linear-gradient(90deg,#0E7490,#F97316);color:#fff}
+.btn-reset{background:#F1F5F9;color:#334155}
+.result-card{display:none;background:linear-gradient(135deg,#0E7490,#F97316);color:#fff;border-radius:20px;padding:24px;text-align:center;margin-top:18px}
+.result-card.show{display:block}
+.result-card h2{font-size:28px;color:#FEFCE8}
+.result-card p{color:#FFEDD5;font-size:14px;margin:6px 0 14px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:600px){.result-grid{grid-template-columns:1fr}}
+.result-mini{background:rgba(255,255,255,0.2);border-radius:14px;padding:14px}
+.result-mini .v{font-size:26px;font-weight:800;color:#FFFFFF}
+.result-mini .l{font-size:12px;color:#FFEDD5}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:700px){.tips{grid-template-columns:1fr}}
+.tip{background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:16px;text-align:center}
+.tip:nth-child(2){background:#DCFCE7;border-color:#86EFAC}.tip:nth-child(3){background:#DBEAFE;border-color:#93C5FD}
+.tip .e{font-size:26px}.tip b{display:block;font-size:14px;margin:6px 0 3px;color:#9A3412}.tip:nth-child(2) b{color:#166534}.tip:nth-child(3) b{color:#1E40AF}.tip span{font-size:12px;color:#57534E;line-height:1.5;display:block}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo" onclick="window.location.href='index.html'">Type<span>Master</span></div>
+<ul><li><a href="index.html">Home</a></li><li><a href="learn.html">Learn</a></li><li><a href="practice.html">Practice</a></li><li><a href="test.html" class="active">Speed Test</a></li><li><a href="progress.html">My Progress</a></li></ul>
+<a href="practice.html" class="btn-nav">Practice</a>
+</nav>
+
+<div class="container">
+<div class="hero">
+<h1>Speed <span>Test</span> ⚡</h1>
+<p>How fast can you type in 1 minute? Let's check it now!</p>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="label">TIME LEFT</div><div class="value" id="timeVal">60s</div><div class="sub" id="timeSub">Press Start</div></div>
+<div class="stat"><div class="label">SPEED</div><div class="value" id="wpmVal">0 WPM</div><div class="sub">Words Per Minute</div></div>
+<div class="stat"><div class="label">ACCURACY</div><div class="value" id="accVal">100%</div><div class="sub" id="accSub">Perfect!</div></div>
+<div class="stat"><div class="label">CORRECT CHARS</div><div class="value" id="charVal">0</div><div class="sub" id="charSub">0 / 0 typed</div></div>
+</div>
+
+<div class="modes">
+<button class="mode" onclick="setTime(30,this)">30 Seconds</button>
+<button class="mode active" onclick="setTime(60,this)">60 Seconds</button>
+<button class="mode" onclick="setTime(120,this)">2 Minutes</button>
+</div>
+
+<div class="main-card">
+<div class="level-row">
+<button class="level-btn active" onclick="setLevel('easy',this)">Easy - Small Words</button>
+<button class="level-btn" onclick="setLevel('medium',this)">Medium - Sentences</button>
+<button class="level-btn" onclick="setLevel('hard',this)">Hard - Long Text</button>
+</div>
+
+<div class="text-box" id="textBox">Press Start to begin...</div>
+<input type="text" id="typeInput" class="input-box" placeholder="Type here... Start typing after pressing Start" disabled autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+<div class="progress-wrap"><span id="progLabel">Progress</span><span id="progPercent">0%</span></div>
+<div class="progress"><div id="progBar"></div></div>
+<div class="msg good" id="msg">Ready? Press Start and begin typing!</div>
+
+<div class="result-card" id="resultCard">
+<h2 id="resultTitle">Great Job! 🎉</h2>
+<p id="resultSub">You have completed the test</p>
+<div class="result-grid">
+<div class="result-mini"><div class="v" id="rWpm">0</div><div class="l">WPM - Speed</div></div>
+<div class="result-mini"><div class="v" id="rAcc">0%</div><div class="l">Accuracy</div></div>
+<div class="result-mini"><div class="v" id="rChars">0</div><div class="l">Correct Characters</div></div>
+</div>
+</div>
+
+<div class="btn-row">
+<button class="btn btn-start" id="startBtn" onclick="startTest()">▶ Start Test</button>
+<button class="btn btn-reset" onclick="resetTest()">↻ Try Again</button>
+<button class="btn btn-reset" onclick="window.location.href='progress.html'">See My Progress</button>
+</div>
+</div>
+
+<div class="tips">
+<div class="tip"><div class="e">👀</div><b>Look At Screen</b><span>Do not look at the keyboard, only focus on the screen.</span></div>
+<div class="tip"><div class="e">🖐️</div><b>Remember Home Row</b><span>Always keep your fingers on ASDF JKL;</span></div>
+<div class="tip"><div class="e">🐢</div><b>Slow = Fast</b><span>First type slow and correct, speed will increase automatically.</span></div>
+</div>
+</div>
+
+<script>
+const texts={
+easy:["cat dog sun run play happy good nice love fast slow blue red green pen book cup cat dog sun","my cat is happy and my dog is good we play all day and run in the sun","i love my book and pen i can read and write fast and happy every day"],
+medium:["Typing is a fun skill to learn. Practice every day and you will become very fast and accurate.","My favourite hobby is typing. I sit at my computer and type words, sentences and stories all day.","Learning to type fast helps in school and work. Keep your fingers on home row and do not look down."],
+hard:["The quick brown fox jumps over the lazy dog near the river bank while the children play happily in the garden.","Success in typing comes from daily practice, patience, and correct finger placement on every single key of the keyboard.","When you learn to type without looking at the keyboard, your speed and confidence will grow very fast in just a few weeks."]
+};
+let selectedTime=60, timeLeft=60, timer=null, started=false, finished=false;
+let currentText="", currentLevel="easy", correctCount=0, totalTyped=0;
+let startTime=null;
+
+function pickText(){
+let arr=texts[currentLevel];
+currentText=arr[Math.floor(Math.random()*arr.length)];
+renderText();
+}
+function renderText(typed=""){
+let box=document.getElementById("textBox");
+let html="";
+for(let i=0;i<currentText.length;i++){
+let cls="pending";
+if(i<typed.length){
+cls = typed[i]===currentText[i] ? "correct" : "wrong";
+} else if(i===typed.length){
+cls="current";
+}
+let ch=currentText[i]===" "?"&nbsp;":currentText[i];
+html+=`<span class="${cls}">${ch}</span>`;
+}
+box.innerHTML=html;
+}
+function setTime(sec,btn){
+selectedTime=sec;timeLeft=sec;
+document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+resetTest();
+}
+function setLevel(lv,btn){
+currentLevel=lv;
+document.querySelectorAll(".level-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+resetTest();
+}
+function startTest(){
+pickText();
+document.getElementById("typeInput").disabled=false;
+document.getElementById("typeInput").value="";
+document.getElementById("typeInput").focus();
+document.getElementById("resultCard").classList.remove("show");
+document.getElementById("startBtn").innerText="Running...";
+document.getElementById("msg").innerText="Type now! Time is running!";
+document.getElementById("msg").className="msg good";
+started=true;finished=false;timeLeft=selectedTime;correctCount=0;totalTyped=0;startTime=Date.now();
+document.getElementById("timeVal").innerText=timeLeft+"s";
+if(timer) clearInterval(timer);
+timer=setInterval(()=>{
+timeLeft--;
+document.getElementById("timeVal").innerText=timeLeft+"s";
+if(timeLeft<=10){document.getElementById("timeSub").innerText="Hurry Up!";}
+if(timeLeft<=0){finishTest();}
+},1000);
+}
+function resetTest(){
+if(timer) clearInterval(timer);
+started=false;finished=false;timeLeft=selectedTime;correctCount=0;totalTyped=0;
+document.getElementById("typeInput").disabled=true;
+document.getElementById("typeInput").value="";
+document.getElementById("timeVal").innerText=selectedTime+"s";
+document.getElementById("timeSub").innerText="Press Start";
+document.getElementById("wpmVal").innerText="0 WPM";
+document.getElementById("accVal").innerText="100%";
+document.getElementById("charVal").innerText="0";
+document.getElementById("charSub").innerText="0 / 0 typed";
+document.getElementById("progBar").style.width="0%";
+document.getElementById("progPercent").innerText="0%";
+document.getElementById("progLabel").innerText="Progress";
+document.getElementById("msg").innerText="Ready? Press Start and begin typing!";
+document.getElementById("msg").className="msg good";
+document.getElementById("startBtn").innerText="▶ Start Test";
+document.getElementById("resultCard").classList.remove("show");
+pickText();
+}
+document.getElementById("typeInput").addEventListener("input",(e)=>{
+if(!started || finished) return;
+let typed=e.target.value;
+if(typed.length>currentText.length){
+e.target.value=typed.slice(0,currentText.length);
+typed=e.target.value;
+}
+totalTyped=typed.length;
+correctCount=0;
+for(let i=0;i<typed.length;i++){ if(typed[i]===currentText[i]) correctCount++; }
+let acc= totalTyped===0 ? 100 : Math.round(correctCount/totalTyped*100);
+let elapsed=(Date.now()-startTime)/1000/60;
+let wpm= elapsed>0 ? Math.round((correctCount/5)/elapsed) : 0;
+document.getElementById("wpmVal").innerText=wpm+" WPM";
+document.getElementById("accVal").innerText=acc+"%";
+document.getElementById("charVal").innerText=correctCount;
+document.getElementById("charSub").innerText=totalTyped+" / "+currentText.length+" typed";
+let prog=Math.round(typed.length/currentText.length*100);
+document.getElementById("progBar").style.width=prog+"%";
+document.getElementById("progPercent").innerText=prog+"%";
+document.getElementById("progLabel").innerText="Progress - "+prog+"% Complete";
+renderText(typed);
+if(typed.length>=currentText.length){finishTest();}
+});
+function finishTest(){
+if(finished) return;
+finished=true;started=false;
+if(timer) clearInterval(timer);
+document.getElementById("typeInput").disabled=true;
+let acc= totalTyped===0 ? 0 : Math.round(correctCount/totalTyped*100);
+let elapsed=(Date.now()-startTime)/1000/60;
+let wpm= elapsed>0 ? Math.round((correctCount/5)/elapsed) : 0;
+if(totalTyped===0){wpm=0;acc=0;}
+document.getElementById("wpmVal").innerText=wpm+" WPM";
+document.getElementById("accVal").innerText=acc+"%";
+document.getElementById("rWpm").innerText=wpm;
+document.getElementById("rAcc").innerText=acc+"%";
+document.getElementById("rChars").innerText=correctCount;
+let title="Good Try! 👍";
+if(wpm>=40) title="Amazing! You Are Pro! 👑";
+else if(wpm>=25) title="Great Job! 🎉";
+else if(wpm>=15) title="Good Progress! 💪";
+document.getElementById("resultTitle").innerText=title;
+document.getElementById("resultSub").innerText="Your speed is "+wpm+" WPM and accuracy is "+acc+"%. Try again!";
+document.getElementById("resultCard").classList.add("show");
+document.getElementById("msg").innerText="Test finished! See your result below.";
+document.getElementById("msg").className="msg good";
+document.getElementById("startBtn").innerText="▶ Start Again";
+try{localStorage.setItem("typemaster_last_wpm",wpm);localStorage.setItem("typemaster_last_acc",acc);}catch(e){}
+}
+pickText();
+</script>
+</body>
+</html>
